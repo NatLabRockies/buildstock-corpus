@@ -137,7 +137,7 @@ but only when the owner says so; PRs still merge in this order.
 | 23 | R6.2 | Final build, tag `-v1`, release | done 2026-11-12; tag `resstock_amy2018_2025_release_1-v1` on `19f55f52`, Release published | `r6-release` (main) | #67 | yes, 2026-11-12 |
 | 24 | R7.0 | Baseline measurement, before the site links the corpus (arm A0) | done 2026-11-13: round 1, arm A, on four agents (Codex, Copilot with Claude and with Gemini, Claude Code); arms B and C run on Codex 2026-11-13 (C unreadable start, see the row) | several (main) | #70, #71, #74, #75, #76, #79 | all yes: #70 to #76 on 2026-11-13, #79 on 2026-11-17 |
 | 25 | R7.1 | ResStock site discovery (separate repo) | done 2026-11-13: site live and checked; the corpus was reached from the site in 2 of 3 agent runs, at fetch 4 both times | `llm-discovery` (ResStock.github.io main); `sync-by-product` (ComStock.github.io main) | ResStock.github.io#102, ComStock.github.io#216 | both yes, 2026-11-13 |
-| 26 | R7.2 | Repeat the measurement after the link (arm A1) and report | done 2026-12-01: both passes recorded (round 2, Codex, 2026-11-13; round 3, four agents and arms B, C, C2, 2026-12-01) and the comparison written | `r7-2-pass-1` (main); `r7-2-pass-2` (main) | #78; PRNUM | #78 yes, 2026-11-17; PRNUM open |
+| 26 | R7.2 | Repeat the measurement after the link (arm A1) and report | done 2026-12-01: both passes recorded (round 2, Codex, 2026-11-13; round 3, four agents and arms B, C, C2, 2026-12-01) and the comparison written | `r7-2-pass-1` (main); `r7-2-pass-2` (main) | #78; #84 | #78 yes, 2026-11-17; #84 open |
 
 Changes to the original step list, so nothing here is a surprise:
 
