@@ -35,6 +35,14 @@ processed/**/*.svg
 processed/**/*.ico
 processed/**/*.pdf
 
+# Working plans and measurement runs: kept on the owner's machine only, not published.
+# They live under local/, a path no commit has ever tracked, so checking out an older
+# ref (where PLAN*.md and measurements/ were tracked at the root) cannot overwrite them.
+# The two root patterns stop a plan or run folder dropped at the root from being committed.
+/local/
+/PLAN*.md
+/measurements/
+
 # Model caches
 .cache/
 *.onnx
