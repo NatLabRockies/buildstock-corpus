@@ -1,12 +1,22 @@
 # buildstock-corpus
 
-Level 1 **AI-ready content pipeline** for the BuildStock domain-knowledge corpus.
+The documentation of **ResStock** (the U.S. housing stock) and **ComStock** (the U.S.
+commercial building stock), the two BuildStock models of the National Laboratory of the
+Rockies (NLR, formerly NREL), as clean Markdown that AI agents and LLMs can read and cite.
+It holds each product's technical reference documentation, its site pages and its upgrade
+measure reports, one dataset release per folder, each file with a provenance header on
+line 1.
 
-Ingests one dataset release of one product at a time and emits clean, machine-readable,
-**release-tagged** artifacts plus a provenance **manifest** and a queryable local **RAG
-index** — so retrieval options can be tested without locking in a vector store. Every
-artifact is tied to its source hash and dataset release; nothing is published without
-provenance.
+Use it to answer questions such as:
+
+- What does an upgrade measure assume, which homes or buildings does it apply to, and which
+  upgrade id does it have in a given release?
+- What inputs and data sources are behind a housing or building characteristic?
+- How is the stock sampled and weighted, and what do the output columns mean?
+- Where is a statement published, so it can be cited?
+
+**Agents: no clone or build is needed.** Every file is served raw. Start at
+[llms.txt](llms.txt), or read [AGENTS.md](AGENTS.md) for how to read and cite the corpus.
 
 Two products are in the corpus, each in its own folder with its own tag:
 
@@ -14,6 +24,16 @@ Two products are in the corpus, each in its own folder with its own tag:
 |---|---|---|---|---|---|
 | ComStock (commercial buildings) | 2025 release 3 | `processed/comstock/comstock_amy2018_2025_release_3/` | 118 | 65 (61 documented) | `comstock_amy2018_2025_release_3-v3` |
 | ResStock (housing) | 2025 release 1 | `processed/resstock/resstock_amy2018_2025_release_1/` | 62 | 32 (all documented) | `resstock_amy2018_2025_release_1-v1` |
+
+## The pipeline
+
+This repository is also the Level 1 **AI-ready content pipeline** that builds the corpus. It
+ingests one dataset release of one product at a time and emits clean, machine-readable,
+**release-tagged** artifacts plus a provenance **manifest** and a queryable local **RAG
+index** — so retrieval options can be tested without locking in a vector store. Every
+artifact is tied to its source hash and dataset release; nothing is published without
+provenance. To read the corpus you need none of it: see
+[Reading the corpus](#reading-the-corpus).
 
 ## Requirements
 
