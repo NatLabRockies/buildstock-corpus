@@ -83,7 +83,7 @@ Which consumer you are decides what you need:
 - **An agent or human with the repo checked out** needs nothing but `processed/`. The
   markdown is committed and citable; read and grep it directly. No index, no API key.
 - **A consumer that can fetch URLs but has no clone** (a hosted assistant, an MCP server,
-  a clean-room agent) reads the same files over HTTPS: `index.json` first, then one
+  a clean-room agent) reads the same files over HTTPS: `CORPUS_MAP.md` first, then one
   document. See [Reading without a clone](#reading-without-a-clone). No index, no API key.
 - **A consumer that wants semantic retrieval** needs the vector store: `bsc index` then
   `bsc query`. Budget for it — embedding ComStock's 8,022 chunks takes on the order of an
@@ -124,7 +124,12 @@ tags and on `main`: the ComStock tag has no ResStock folder. `main` is rewritten
 you want the newest build and accept that paths and content drift. Every file's line-1
 `corpus_version` names the tag (or, for an untagged build, the commit) it came from.
 
-The recipe is two fetches:
+Start with the product's **`CORPUS_MAP.md`** (ComStock's is ~71 KB, ResStock's ~39 KB): plain
+markdown any tool can display, listing every document with its title, path and top-level
+sections, the measure → upgrade-id → document table and the known gaps. It names the document
+to open. When a document is large, or you want one section and not the whole file, the recipe
+is two more fetches. `index.json` is one line of JSON, written for a program: parse it or
+search it for the document's path, because some page viewers cannot display it.
 
 1. **`index.json`** of the product (ComStock's is ~155 KB raw, ~20 KB gzip-compressed over
    the wire; ResStock's ~85 KB and ~11 KB). Every document

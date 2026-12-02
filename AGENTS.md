@@ -11,14 +11,15 @@ manifest. Each product has its own folder, release id and release tag:
 
 ## Start here
 
-**Pick the product first.** Then two start orders, one per kind of reader:
+**Pick the product first. Then read that product's `CORPUS_MAP.md`**, with a clone or
+without one:
 
-- **With a clone, read `processed/<product>/<release>/CORPUS_MAP.md` first**:
+- **With a clone**, it is `processed/<product>/<release>/CORPUS_MAP.md`:
   [ComStock's map](processed/comstock/comstock_amy2018_2025_release_3/CORPUS_MAP.md) or
   [ResStock's map](processed/resstock/resstock_amy2018_2025_release_1/CORPUS_MAP.md).
-- **Fetching URLs without a clone, fetch that product's `index.json` first**, at its release
-  tag; see "Reading without a clone" below. `CORPUS_MAP.md` is the same contents as readable
-  prose.
+- **Fetching URLs without a clone**, fetch the same file at the product's release tag; see
+  "Reading without a clone" below. `index.json` is the same contents as data, for a program
+  to parse: it is a single line of JSON, which some page viewers cannot display.
 
 The map lists every document with its title, path, sections and last-updated date, plus a
 measure → upgrade-id → document routing table and the corpus's known gaps. One read there
@@ -37,9 +38,15 @@ https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/<ref>/processe
   above; a product's newest tag is its topmost entry in `CHANGELOG.md` and its "Current"
   line in `llms.txt`. A product's folder exists only at its own tags and on `main`: the
   ComStock tag has no ResStock folder. `main` moves on every rebuild.
-- **Fetch `index.json` first**, at
+- **Fetch `CORPUS_MAP.md` first**, at `processed/<product>/<release>/CORPUS_MAP.md`
+  (ComStock's is ~71 KB, ResStock's ~39 KB): plain markdown any tool can read, with every
+  document's title, path and top-level sections, the measure → upgrade-id → document table
+  and the known gaps. It names the document to open; its paths are relative to the map.
+- **Use `index.json` for sizes and section files**, at
   `processed/<product>/<release>/index.json` (ComStock's is ~155 KB raw, ~20 KB
-  gzip-compressed over the wire; ResStock's ~85 KB and ~11 KB): every
+  gzip-compressed over the wire; ResStock's ~85 KB and ~11 KB). It is one line of JSON:
+  parse it, or search it for the document's `corpus_path`; do not expect a page viewer to
+  show it. Every
   document and measure with its `corpus_path`, `status`, `source_url`, `publication_url`,
   `bytes`, and the document's section files (`sections_dir` + `section_files`, one per H2,
   the slug being the heading). Then fetch the one section you need,
