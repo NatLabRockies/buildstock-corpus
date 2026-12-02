@@ -1,7 +1,7 @@
 """Parse the upgrade-measures index page — the authoritative measure -> doc map.
 
 Each table row maps a measure id to its canonical documentation and the release it
-first appeared in. Links come in four forms:
+first appeared in; columns after those three are ignored. Links come in four forms:
   * internal Jekyll page  [Name]({{site.baseurl}}{% link docs/.../page.md %})
   * external PDF          [Name](https://docs.nlr.gov/.../NNNN.pdf)
   * reference-style       [Name][8]     with  [8]:../../assets/files/....pdf  at the bottom
@@ -24,7 +24,13 @@ _REF_DEF_RE = re.compile(r"^\[(\d+)\]:\s*(.+?)\s*$", re.MULTILINE)
 # yield one ref per id; rows whose first cell holds no measure id are skipped. What counts
 # as an id is the registry's `measure_id_pattern`: ComStock's hvac_0001 form by default,
 # ResStock's plain numbers 1 to 32 when the registry says so.
-_ROW_RE = re.compile(r"^\|\s*([^|]*?)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$", re.MULTILINE)
+# The first three cells are id, documentation and initial release. Any cells after them are
+# ignored: the sites add a fourth, a link to the corpus's own text copy of the document
+# ("Text Version for AI Agents and LLMs"), and it must not leak into the release.
+_ROW_RE = re.compile(
+    r"^\|\s*([^|]*?)\s*\|\s*([^|\n]*?)\s*\|\s*([^|\n]*?)\s*\|(?:[^|\n]*\|)*[^\S\n]*$",
+    re.MULTILINE,
+)
 _INLINE_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 _REF_LINK_RE = re.compile(r"\[([^\]]+)\]\[(\d+)\]")
 _LIQUID_LINK_RE = re.compile(r"\{%\s*link\s+(.+?)\s*%\}")

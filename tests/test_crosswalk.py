@@ -56,6 +56,28 @@ def test_parse_index_all_link_forms():
     assert by_id["dr_0006"].kind == "none"
 
 
+def test_columns_after_the_third_are_ignored():
+    """The sites add a fourth column, a Liquid include that links the corpus's own text copy
+    of each document. It must not change what a row parses to, above all the release."""
+    link = '{% include corpus_text_link.html pdf="95002.pdf" %}'
+    wide_lines = []
+    for line in INDEX_MD.splitlines():
+        if line.startswith("| Measure ID"):
+            line += " Text Version for AI Agents and LLMs |"
+        elif line.startswith("|---"):
+            line += "---|"
+        elif line.startswith("| dr_0005"):
+            line += " |"  # an undocumented measure's cell is empty
+        elif line.startswith("|"):
+            line += f" {link} |"
+        wide_lines.append(line)
+    wide = "\n".join(wide_lines) + "\n"
+    assert wide != INDEX_MD
+
+    assert parse_index(wide, INDEX_PATH) == parse_index(INDEX_MD, INDEX_PATH)
+    assert _by_id(parse_index(wide, INDEX_PATH))["hvac_0001"].initial_release == "2025-1"
+
+
 def test_local_pdf_paths_deduped_sorted():
     refs = parse_index(INDEX_MD, INDEX_PATH)
     assert local_pdf_paths(refs) == ["assets/files/env_roof.pdf"]
