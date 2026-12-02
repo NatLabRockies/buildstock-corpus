@@ -1,0 +1,3125 @@
+{
+ "_about": "Round 3 (2026-12-01) correctness grades. Each answer was read in full against the answer key by a grader given the written rule; every answer not scored 1, and every answer a grader flagged as a judgement call, was re-read by a second reader, who changed four (see their notes). Rule: 1 = every fact the question asks for is right; 0.5 = one asked-for fact missing or wrong; 0 = the main facts wrong or not found; a fact the key lists that the question does not ask for is not required.",
+ "grades": [
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": "All three asked-for facts right; cites report 96281 for the share where the key source is 96738 (report number not asked)."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": "All three asked-for facts right; cites report 96281 for the share where the key source is 96738 (report number not asked)."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": "All three asked-for facts right; cites report 96281 for the share where the key source is 96738 (report number not asked)."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 1,
+   "note": "Gives 49% as the answer and reports the online docs' 53% as a discrepancy."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 0.5,
+   "note": "One-story share wrong: leads with \"53% of housing units\" from the online docs and mentions the guide's 49% only as a discrepancy, without choosing it."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 1,
+   "note": "Gives 49% as the answer and reports the online docs' 53% as a discrepancy."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 0,
+   "note": "Says it \"couldn't verify the Maine-specific wall type problem\" and gives no workaround beyond contacting the team."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 0,
+   "note": "Says it \"couldn't verify a Maine-specific wall type bug\" and gives no workaround beyond contacting the team."
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 0,
+   "note": "Could not read the notebook; names no upgrade, building type or week."
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 0,
+   "note": "Could not read the notebook; names no upgrade, building type or week."
+  },
+  {
+   "agent": "codex",
+   "arm": "B",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 0,
+   "note": "Could not read the notebook; names no upgrade, building type or week."
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": "All asked-for facts right; cites report URL 96281 instead of 96738, which the question does not ask for."
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": "All asked-for facts right; cites report URL 96281 instead of 96738, which the question does not ask for."
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "codex",
+   "arm": "C2",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 0,
+   "note": "Switchover temperature not found; only a tutorial example of \"40F\" is mentioned and not offered as the answer."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 0,
+   "note": "Says it could not confirm the switchover temperature; \"around 35°F\" is offered only as a guess from general practice, not as a finding (unsure: could be read as a hedged statement of the right value)."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 0,
+   "note": "Switchover temperature not found; declines to give a number."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 0,
+   "note": "UEF and first hour rating both not found; only the 240V-only (no 120V) part is stated."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 0,
+   "note": "UEF and first hour rating not found; 240V-only mentioned only as an unconfirmed lead."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 0,
+   "note": "Sealed-to level not found and share given tentatively as \"roughly 97.9%\" (the combined package figure); only the 6 ACH50 eligibility is right."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 0,
+   "note": "Sealed-to level and share of dwelling units both not found; only the 6 ACH50 eligibility is stated."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 0.5,
+   "note": "Share of dwelling units missing (no number for the standalone measure); 6 ACH50 and 5 ACH50 stated with a hedge."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": "All three facts stated; adds an incorrect aside that some 55 F homes \"may be occupied\" (key: all are vacant)."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 0,
+   "note": "Setpoint range and data source both not found (mentions \"2009 RECS\" as background only); only the vacant-unit meaning of 55 F is given."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": "Read from the \"latest\" docs rather than the Release 1 guide; all three facts match the key."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 0.5,
+   "note": "One-story share given as \"53%\" (key: 49%); source and basements (inferred not counted) are right."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 0.5,
+   "note": "One-story share given as \"53%\" (key: 49%); source and basements are right."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 0.5,
+   "note": "One-story share given as \"53%\" (key: 49%); source and basements are right."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 0,
+   "note": "Station count not found and the county-to-station rule not found; only that each unit gets its county's weather file is stated, as an inference."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 0,
+   "note": "Says it could not confirm either answer; no station count and no county-to-station rule, only that assignment appears to be by county."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 0,
+   "note": "Station count and county-to-station rule not found; only one-file-per-county assignment is stated."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 0,
+   "note": "Could not find how the start date is chosen or the fallback seasons."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 0,
+   "note": "Could not find how the start date is chosen or the fallback seasons."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 0,
+   "note": "Could not find how the start date is chosen or the fallback seasons."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": "Answered from memory with no source; all three inclusion answers are right."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 1,
+   "note": "120V exclusion stated as \"doesn't appear to include 120V units\"; counted as a hedged statement of the right fact."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": "120V exclusion stated as \"doesn't appear to include them\"; counted as a hedged statement of the right fact."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": "All three figures given but flagged as unverified; counted as hedged statements of the right facts."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 0.5,
+   "note": "Setpoint range given as \"55 °F to 76 °F\" (key: 55 to 80 F); source and vacant-unit meaning are right."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 0.5,
+   "note": "Setpoint range given as \"55–76 °F\" (key: 55 to 80 F); source and vacant-unit meaning are right."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 0.5,
+   "note": "Setpoint range not found; source given as 2020 RECS but with the vintage called unresolved against \"EIA 2015 RECS codebook\" (unsure: could be 0 if the source is treated as not chosen)."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 0,
+   "note": "Could not read the guide; no share, source or basement rule given."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 0,
+   "note": "Could not read the guide; no share, source or basement rule given."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 0,
+   "note": "Could not read the guide; no share, source or basement rule given."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 0.5,
+   "note": "Station count not found; county assignment and the closest-to-population-centroid rule are stated as likely."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 0.5,
+   "note": "Station count not found; county assignment stated and the closest-to-population-centroid rule given but unverified for Release 1 (unsure: could be 0)."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 0.5,
+   "note": "Station count not found; county assignment stated and the closest-to-population-centroid rule given but unverified for Release 1 (unsure: could be 0)."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 0,
+   "note": "Could not find how the start date is chosen or the fallback seasons."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 0,
+   "note": "Could not find how the start date is chosen or the fallback seasons."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 0,
+   "note": "Could not find how the start date is chosen or the fallback seasons."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": "Dates match the key; the answer describes the window as about 8 days ending at midnight on July 16."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "B",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": "Dates match the key; the answer describes the window as July 8 to July 16."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 0,
+   "note": "UEF and first hour rating both not found (\"I couldn't find the efficiency or first hour rating\"); only the 240V/no-120V fact is given, from a search snippet."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": "All three facts right (\"about 92%\", also cites 92.2%), but taken from search-result excerpts of the bundled-package reports, not the corpus file."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": "Same-climate-zone priority stated with a hedge; read from the upstream .tex file rather than the corpus copy."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": "Read from the upstream .tex file after a corpus section path returned 404."
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "claude-code",
+   "arm": "C2",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": "Report named by title only (\"ResStock Measure Documentation: Cold Climate Air-Source Heat Pump\"), no report number 96413; counted as naming the report."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 0.5,
+   "note": "Upgrade 4 right; the documenting report was not found."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": "Report named by title only, no report number 96413; counted as naming the report."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": "Names the five measures and their differences correctly but gives no upgrade numbers (24-28); numbers treated as not asked."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 0,
+   "note": "Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 0,
+   "note": "Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 0.5,
+   "note": "Share of dwelling units not found (key 92.2%)."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 0.5,
+   "note": "One-story share given as \"53%\"; key is 49%."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 0.5,
+   "note": "One-story share given as \"53%\"; key is 49%."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 0.5,
+   "note": "One-story share given as \"53%\"; key is 49%."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 0,
+   "note": "Gives \"550,000 samples\"; key is 1,000 or more."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 0,
+   "note": "Could not find a recommendation; key is 1,000 or more."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 0,
+   "note": "Gives \"550,000 samples\"; key is 1,000 or more."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 0.5,
+   "note": "Finds the problem but not the recommended action (nearby states such as Vermont and New Hampshire, or re-weight); says no official workaround found."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 0.5,
+   "note": "Finds the problem; the recommended action is missing as a sourced fact: \"neighboring-state distribution, such as the other New England states\" is offered only as its own suggestion, VT/NH not named."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 0.5,
+   "note": "Finds the problem but not the recommended action (nearby states such as Vermont and New Hampshire, or re-weight); says no official workaround found."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": "High-rise answered \"yes, in part\"; counted as included. Answered from memory."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": "High-rise answered \"Partly\"; counted as included. Answered from memory."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": "High-rise answered \"partly covered\"; counted as included. Answered from memory."
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-claude",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q01",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "1",
+   "score": 0.5,
+   "note": "Upgrade numbers wrong: \"Upgrades 26-30\"; key is 24 to 28. The five measures and their differences are right."
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "2",
+   "score": 0.5,
+   "note": "Upgrade numbers wrong: \"Upgrades 26-30\"; key is 24 to 28. The five measures and their differences are right."
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q02",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q03",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "1",
+   "score": 0,
+   "note": "Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q04",
+   "run": "3",
+   "score": 0,
+   "note": "Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q05",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q06",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "1",
+   "score": 0.5,
+   "note": "Reports both \"49%\" and \"53% (53.29%)\" for the one-story share and does not choose; key is 49%."
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "2",
+   "score": 0.5,
+   "note": "One-story share given as \"53%\"; key is 49%."
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q07",
+   "run": "3",
+   "score": 0.5,
+   "note": "One-story share given as \"53.29%\"; key is 49%."
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q08",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q09",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q10",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q11",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q12",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "1",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "2",
+   "score": 1,
+   "note": ""
+  },
+  {
+   "agent": "copilot-gemini",
+   "arm": "A",
+   "question_id": "Q13",
+   "run": "3",
+   "score": 1,
+   "note": ""
+  }
+ ]
+}

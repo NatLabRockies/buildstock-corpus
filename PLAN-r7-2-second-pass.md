@@ -1,5 +1,11 @@
 # R7.2 second pass: handoff plan
 
+> **Done 2026-12-01.** The pass was run as round 3: arm A on all four agents, arms B, C and a new
+> C2 on Codex and Claude Code, 390 runs. Results are in `measurements/site-link-baseline/README.md`
+> and the R7.2 row of `PLAN-resstock.md`. Decisions taken that day: round 1's tool versions
+> (installed beside the updated ones), both arm C variants, arms B and C on Claude Code too. Open
+> decisions 3, 4 and 5 below were not taken up. The rest of this file is kept as written.
+
 **Due 2026-11-27**, two weeks after the ResStock site began linking the corpus (2026-11-13).
 This file is the whole handoff: a new session with no memory of the earlier work can start
 from here. It belongs to step R7.2 of [PLAN-resstock.md](PLAN-resstock.md).

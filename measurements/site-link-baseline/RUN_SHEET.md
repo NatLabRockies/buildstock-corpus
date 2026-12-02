@@ -23,6 +23,7 @@ Use the question text from `questions.json` unchanged, then append:
 - **A0 / A1**: nothing.
 - **B**: `Use only pages and files under natlabrockies.github.io/ResStock.github.io and docs.nlr.gov. Cite the page or report you used.`
 - **C**: `Start from https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/resstock_amy2018_2025_release_1-v1/processed/resstock/resstock_amy2018_2025_release_1/index.json and cite your source.`
+- **C2** (added for round 3): `Start from https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/resstock_amy2018_2025_release_1-v1/processed/resstock/resstock_amy2018_2025_release_1/CORPUS_MAP.md and cite your source.` The same arm from a file every tool can read; arm C's `index.json` is one line and Codex's browser could not display it.
 
 ## Setup rules
 

@@ -85,7 +85,80 @@ how soon the agent found the issue page, not an effect of the link. Two Q13 answ
 they read the notebook after the same site change corrected it. Graded by `grade_a1_codex.py`
 into `runs_r2_graded.csv`; logs are `logs/r2_A_*.codex.jsonl`.
 
-The second pass is due about two weeks later, once search engines have re-indexed the site.
+The second pass is round 3, below.
+
+## Round 3: 18 days after the link (R7.2, second pass)
+
+Run 2026-12-01. Arm A on all four agents; arms B and C on Codex and, new, on Claude Code; and a
+new arm **C2**, the same as C but starting from `CORPUS_MAP.md`, because round 1 showed that
+Codex cannot display C's one-line `index.json`. 390 runs, all completed, none read this folder.
+Round 1's tool versions and models throughout: Codex and Claude Code had updated themselves, so
+the baseline versions (0.169.0 and 2.1.321) were installed beside them and used.
+
+**Arm A, the question alone: does the agent find the corpus now?**
+
+| Agent | Reached the corpus, r1 → r3 | Read a corpus document | Opened the site's `llms.txt` | Correct, r1 → r3 | Median tokens, r1 → r3 |
+|---|---|---|---|---|---|
+| Codex | 0 → 0 (0 in round 2) | 0 | 0 | 39 → 36.5 | 71,000 → 75,000 |
+| Claude Code | 0 → 1 | 0 | 0 | 27 → 23 | 165,000 → 148,000 |
+| Copilot, Claude | 2 → 4 | 3 | 0 | 31 → 30 | 289,000 → 360,000 |
+| Copilot, Gemini | 12 → 6 | 5 | 1 | 37.5 → 34.5 | 201,000 → 299,000 |
+
+**The link has not changed what agents do.** Web search still does not return the corpus or the
+site's `llms.txt`: no Codex run and no Claude Code run was shown either (Claude Code's one
+"reach" is a pull request page of this repository from a search result, not a corpus file).
+Copilot still gets there only through GitHub's code search and file reads, as before the link,
+and no more often. **One run of 156 used the site's route**: Copilot with Gemini, Q05 run 2,
+read `llms.txt` from the site's repository, then the corpus's `CORPUS_MAP.md`, `llms.txt` and
+`AGENTS.md`. Every Copilot corpus read was on `main`, none at the tag.
+
+Correctness in arm A fell a little on three agents. None of it traces to the link; it is the
+same failures as round 1, landing on different runs: Codex missed the Maine issue page twice
+(Q11) and gave 53% once (Q07); Claude Code still cannot read the PDFs and lost the guide
+questions it had sometimes answered from search summaries (Q06 to Q09: 7.5 → 3.5 of 12);
+Gemini numbered the demand flexibility upgrades 26 to 30 twice and took water heater
+efficiencies from the software repository. Three runs a question is too few to call these
+changes.
+
+**Arms B, C and C2: what the corpus is worth when the agent has it.**
+
+| Agent | Arm | Correct | Read a corpus document | Cited the corpus | Median tokens | Tokens in all |
+|---|---|---|---|---|---|---|
+| Codex | A, question alone | 36.5 | 0 | 0 | 75,000 | 5.7 million |
+| Codex | B, site only | 36 (r1: 36) | 0 | 0 | 119,000 | 6.6 million |
+| Codex | C, `index.json` | 39 (r1: 39) | 9 (r1: 8) | 8 | 299,000 | 13.3 million |
+| Codex | C2, `CORPUS_MAP.md` | 39 | 39 | 11 | 109,000 | 4.6 million |
+| Claude Code | A, question alone | 23 | 0 | 0 | 148,000 | 8.2 million |
+| Claude Code | B, site only | 30 | 0 | 0 | 136,000 | 5.6 million |
+| Claude Code | C, `index.json` | 38 | 23 | 37 | 89,000 | 4.4 million |
+| Claude Code | C2, `CORPUS_MAP.md` | 39 | 26 | 37 | 69,000 | 3.0 million |
+
+- **Claude Code is where the corpus pays.** Alone it scores 23 of 39 because it cannot read the
+  report PDFs or the guide; handed the corpus it scores 38 and 39, at 60% and 46% of the tokens
+  ($3.45 for arm A against $1.52 and $1.15 at list price). On the guide questions it goes from
+  3.5 to 12 of 12, on the measure reports from 1.5 to 8 and 9 of 9.
+- **For Codex the corpus changes cost, not correctness**, and only from a readable start. C
+  repeated round 1: `index.json` opened 139 times in 39 runs, nine runs got past it, 13.3
+  million tokens. From `CORPUS_MAP.md` all 39 runs read a corpus document and the whole arm
+  cost 4.6 million tokens, less than the question alone (5.7 million), though the median run
+  is dearer (109,000 against 75,000): the corpus removes the expensive outliers (Q11, Q13).
+- **`CORPUS_MAP.md` is the better thing to hand an agent.** Cheaper than `index.json` for both
+  agents, and it scored 39 of 39 for both. Claude Code can read `index.json` and still did
+  better from the map.
+- **Section files are barely used.** Claude Code opened one in 12 of its C runs; no C2 run on
+  either agent did, since the map lists documents, not section files. Both agents read whole
+  documents at the tag.
+- **Arm B on Codex is unchanged** (36 of 39, the three misses again Q13, the notebook its
+  browser cannot read). Arm B on Claude Code scores 30: the site's own pages and search
+  summaries of the reports carry it further than arm A, but the guide questions stay out of
+  reach (3 of 12).
+- Q13, the control: every C and C2 run fetched the notebook itself (at the site repository's
+  pinned commit or `main`) and answered it; none had to decline.
+
+Graded by `grade_r3.py` from `grades_r3.json` into `runs_r3_graded.csv`: every answer read
+against the key by a grader given the written rule, and every answer not scored 1 or flagged
+as a judgement call re-read; four Copilot grades were lowered to match how round 1 scored the
+same answer. Logs are `logs/r3_*`.
 
 ## Files
 
@@ -108,6 +181,8 @@ The second pass is due about two weeks later, once search engines have re-indexe
 | `grade_a0.py` | Derives `runs_graded.csv`: corpus reach from the recorded URLs, and the correctness grades. |
 | `runs_graded.csv` | Round 1 graded. |
 | `grade_a1_codex.py`, `runs_r2_graded.csv` | Round 2 (after the link), Codex, graded. |
+| `grades_r3.json`, `grade_r3.py`, `runs_r3_graded.csv` | Round 3, all agents and arms: the grades, and the sheet and comparison tables derived from them and the logs. |
+| `r7_1_site_check/` | The R7.1 route check: three site-only runs on the day the link went live. |
 | `runs-template.csv` | The blank sheet for a hand run. |
 | `make_runner.py` | Regenerates `RUNNER.md` from the answer key. |
 
@@ -126,6 +201,11 @@ search and web fetch the only tools, a new empty unsaved session and folder per 
     python run_arm_claude.py --round 2 --model sonnet
 
 Arms B and C: `--arm B`, `--arm C` on any runner (`run_arm_codex.py --arm C` for the Codex rows).
+`--arm C2` (round 3 on) on the Codex and Claude Code runners.
+
+Codex and Claude Code update themselves. For round 3 the baseline versions were installed with
+`npm install --prefix <folder> @openai/codex@0.169.0 @anthropic-ai/claude-code@2.1.321` and that
+folder's `node_modules/.bin` put first on `PATH`; each row records the version that ran.
 
 The round number, model, effort and tool version are written in every row.
 
@@ -135,7 +215,7 @@ The round number, model, effort and tool version are written in every row.
   names the corpus paths they come from. It is kept out of this public repository until the
   after-link rounds are finished, so that no run can find the answers here. `make_runner.py`
   needs it; the runners and `grade_a0.py` do not.
-- **Arms B and C on the other three agents.** Run on Codex only (owner's choice).
+- **Arms B, C and C2 on Copilot.** Run on Codex (rounds 1 and 3) and Claude Code (round 3) only.
 
 A later round should check the pages each run opened for this folder: a run that read
 `runs.csv` did not answer the question on its own, and is excluded.

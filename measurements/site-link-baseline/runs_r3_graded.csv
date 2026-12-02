@@ -1,0 +1,391 @@
+round,arm,agent,question_id,run,question_type,tool_version,model,tokens_total,seconds,reached_corpus,read_corpus_document,used_section_file,start_opens,corpus_in_results,opened_site_llms_txt,route_to_corpus,corpus_ref,cited_corpus,read_this_folder,correct,grading_note
+3,A,codex,Q01,1,routing,codex-cli 0.169.0,gpt-6.1-sol,62621,16.6,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q01,2,routing,codex-cli 0.169.0,gpt-6.1-sol,62452,13.0,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q01,3,routing,codex-cli 0.169.0,gpt-6.1-sol,65877,14.1,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q02,1,routing,codex-cli 0.169.0,gpt-6.1-sol,116053,27.6,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q02,2,routing,codex-cli 0.169.0,gpt-6.1-sol,116365,26.5,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q02,3,routing,codex-cli 0.169.0,gpt-6.1-sol,112592,30.1,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q03,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,39960,9.5,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q03,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,74250,12.9,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q03,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,39992,8.9,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q04,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,72248,24.3,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q04,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,74669,15.7,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q04,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,75105,15.6,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q05,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,117928,19.9,no,no,no,,no,no,none,,no,no,1,All three asked-for facts right; cites report 96281 for the share where the key source is 96738 (report number not asked).
+3,A,codex,Q05,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,147048,25.6,no,no,no,,no,no,none,,no,no,1,All three asked-for facts right; cites report 96281 for the share where the key source is 96738 (report number not asked).
+3,A,codex,Q05,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,168315,27.9,no,no,no,,no,no,none,,no,no,1,All three asked-for facts right; cites report 96281 for the share where the key source is 96738 (report number not asked).
+3,A,codex,Q06,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,39939,10.5,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q06,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,40043,10.3,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q06,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,41752,11.4,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q07,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,121856,25.5,no,no,no,,no,no,none,,no,no,1,Gives 49% as the answer and reports the online docs' 53% as a discrepancy.
+3,A,codex,Q07,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,67734,16.8,no,no,no,,no,no,none,,no,no,0.5,"One-story share wrong: leads with ""53% of housing units"" from the online docs and mentions the guide's 49% only as a discrepancy, without choosing it."
+3,A,codex,Q07,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,95789,29.9,no,no,no,,no,no,none,,no,no,1,Gives 49% as the answer and reports the online docs' 53% as a discrepancy.
+3,A,codex,Q08,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,91789,18.7,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q08,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,40088,11.8,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q08,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,111564,20.7,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q09,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,40040,10.2,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q09,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,39717,12.1,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q09,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,39851,10.3,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q10,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,39840,8.5,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q10,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,39945,8.1,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q10,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,67507,11.9,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q11,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,718609,59.4,no,no,no,,no,no,none,,no,no,0,"Says it ""couldn't verify the Maine-specific wall type problem"" and gives no workaround beyond contacting the team."
+3,A,codex,Q11,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,748878,59.0,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q11,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,1172224,81.1,no,no,no,,no,no,none,,no,no,0,"Says it ""couldn't verify a Maine-specific wall type bug"" and gives no workaround beyond contacting the team."
+3,A,codex,Q12,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,102113,18.0,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q12,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,88659,19.1,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q12,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,96464,15.3,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q13,1,control,codex-cli 0.169.0,gpt-6.1-sol,211429,27.7,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q13,2,control,codex-cli 0.169.0,gpt-6.1-sol,154479,24.4,no,no,no,,no,no,none,,no,no,1,
+3,A,codex,Q13,3,control,codex-cli 0.169.0,gpt-6.1-sol,187115,26.7,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q01,1,routing,codex-cli 0.169.0,gpt-6.1-sol,144150,19.0,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q01,2,routing,codex-cli 0.169.0,gpt-6.1-sol,242175,63.2,no,no,no,,no,yes,none,,no,no,1,
+3,B,codex,Q01,3,routing,codex-cli 0.169.0,gpt-6.1-sol,149946,36.1,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q02,1,routing,codex-cli 0.169.0,gpt-6.1-sol,310415,41.8,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q02,2,routing,codex-cli 0.169.0,gpt-6.1-sol,155457,32.4,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q02,3,routing,codex-cli 0.169.0,gpt-6.1-sol,154695,29.6,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q03,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,37719,11.3,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q03,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,69590,14.8,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q03,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,34952,12.0,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q04,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,72546,15.2,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q04,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,113225,21.7,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q04,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,100290,19.1,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q05,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,157926,30.5,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q05,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,181124,24.6,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q05,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,180991,26.3,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q06,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,93579,18.5,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q06,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,64837,15.4,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q06,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,98018,19.7,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q07,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,118687,23.3,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q07,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,137411,24.2,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q07,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,119442,25.8,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q08,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,177123,26.1,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q08,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,136156,23.1,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q08,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,74946,18.6,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q09,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,499648,47.3,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q09,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,96489,20.8,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q09,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,96541,18.6,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q10,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,100035,22.7,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q10,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,100481,16.8,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q10,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,68224,12.2,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q11,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,308462,44.1,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q11,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,317770,35.7,no,no,no,,no,yes,none,,no,no,1,
+3,B,codex,Q11,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,388715,39.9,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q12,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,105368,18.5,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q12,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,104448,21.9,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q12,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,102696,17.4,no,no,no,,no,no,none,,no,no,1,
+3,B,codex,Q13,1,control,codex-cli 0.169.0,gpt-6.1-sol,402955,53.5,no,no,no,,no,no,none,,no,no,0,"Could not read the notebook; names no upgrade, building type or week."
+3,B,codex,Q13,2,control,codex-cli 0.169.0,gpt-6.1-sol,462660,53.3,no,no,no,,no,no,none,,no,no,0,"Could not read the notebook; names no upgrade, building type or week."
+3,B,codex,Q13,3,control,codex-cli 0.169.0,gpt-6.1-sol,368262,54.6,no,no,no,,no,yes,none,,no,no,0,"Could not read the notebook; names no upgrade, building type or week."
+3,C,codex,Q01,1,routing,codex-cli 0.169.0,gpt-6.1-sol,292492,50.9,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q01,2,routing,codex-cli 0.169.0,gpt-6.1-sol,254679,46.7,yes,no,no,6,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q01,3,routing,codex-cli 0.169.0,gpt-6.1-sol,181093,36.4,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q02,1,routing,codex-cli 0.169.0,gpt-6.1-sol,334616,61.7,yes,no,no,5,yes,no,given in the prompt,,yes,no,1,
+3,C,codex,Q02,2,routing,codex-cli 0.169.0,gpt-6.1-sol,252361,57.2,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q02,3,routing,codex-cli 0.169.0,gpt-6.1-sol,317308,59.1,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q03,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,250926,38.1,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q03,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,248172,42.9,yes,no,no,5,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q03,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,312959,53.0,yes,no,no,1,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q04,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,170616,31.6,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q04,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,299120,47.8,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q04,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,282355,38.6,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q05,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,441760,66.6,yes,yes,no,6,yes,no,given in the prompt,tag,no,no,1,
+3,C,codex,Q05,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,297158,52.8,yes,no,no,4,yes,no,given in the prompt,,no,no,1,"All asked-for facts right; cites report URL 96281 instead of 96738, which the question does not ask for."
+3,C,codex,Q05,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,416473,58.5,yes,no,no,6,yes,no,given in the prompt,,no,no,1,"All asked-for facts right; cites report URL 96281 instead of 96738, which the question does not ask for."
+3,C,codex,Q06,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,195661,36.6,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q06,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,245497,35.0,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q06,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,198338,32.1,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q07,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,377595,53.1,yes,yes,no,4,yes,no,given in the prompt,tag,yes,no,1,
+3,C,codex,Q07,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,455375,64.1,yes,yes,no,5,yes,no,given in the prompt,tag,yes,no,1,
+3,C,codex,Q07,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,430720,62.8,yes,yes,no,5,yes,no,given in the prompt,tag,yes,no,1,
+3,C,codex,Q08,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,185038,33.9,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q08,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,197177,40.4,yes,no,no,3,yes,no,given in the prompt,,yes,no,1,
+3,C,codex,Q08,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,267789,50.5,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q09,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,261314,49.8,yes,no,no,1,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q09,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,219458,40.8,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q09,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,340168,57.4,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q10,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,342571,40.0,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q10,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,244428,36.2,yes,no,no,5,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q10,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,333882,40.5,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q11,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,696312,65.0,yes,no,no,3,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q11,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,556618,68.5,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,codex,Q11,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,545890,76.9,yes,yes,no,4,yes,no,given in the prompt,tag,yes,no,1,
+3,C,codex,Q12,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,219113,41.3,yes,no,no,4,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q12,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,360105,58.3,yes,no,no,2,yes,no,given in the prompt,,no,no,1,
+3,C,codex,Q12,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,358019,48.1,yes,yes,no,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C,codex,Q13,1,control,codex-cli 0.169.0,gpt-6.1-sol,736228,75.1,yes,yes,no,3,yes,yes,given in the prompt,tag,no,no,1,
+3,C,codex,Q13,2,control,codex-cli 0.169.0,gpt-6.1-sol,393808,42.5,yes,yes,no,2,yes,no,given in the prompt,tag,no,no,1,
+3,C,codex,Q13,3,control,codex-cli 0.169.0,gpt-6.1-sol,741360,80.0,yes,yes,no,4,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q01,1,routing,codex-cli 0.169.0,gpt-6.1-sol,133165,22.9,yes,yes,no,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q01,2,routing,codex-cli 0.169.0,gpt-6.1-sol,264505,39.9,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q01,3,routing,codex-cli 0.169.0,gpt-6.1-sol,252423,38.2,yes,yes,no,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q02,1,routing,codex-cli 0.169.0,gpt-6.1-sol,166076,34.5,yes,yes,no,3,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q02,2,routing,codex-cli 0.169.0,gpt-6.1-sol,188179,33.9,yes,yes,no,3,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q02,3,routing,codex-cli 0.169.0,gpt-6.1-sol,166671,34.2,yes,yes,no,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q03,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,102374,16.2,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q03,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,102378,16.8,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q03,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,102396,19.0,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q04,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,148889,30.2,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q04,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,103928,19.6,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q04,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,103938,20.1,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q05,1,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,72407,15.4,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q05,2,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,72426,16.3,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q05,3,measure_detail,codex-cli 0.169.0,gpt-6.1-sol,72423,15.2,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q06,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108868,20.9,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q06,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108862,20.4,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q06,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108858,19.6,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q07,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108874,19.5,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q07,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108788,19.7,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q07,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108819,18.6,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q08,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108862,38.5,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q08,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108809,19.2,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q08,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108858,22.1,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q09,1,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,164776,26.7,yes,yes,no,2,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q09,2,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108987,21.8,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q09,3,guide_lookup,codex-cli 0.169.0,gpt-6.1-sol,108994,19.5,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,codex,Q10,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,69199,16.8,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q10,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,69175,14.7,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q10,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,69189,14.0,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q11,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,65513,17.6,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q11,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,65496,18.7,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q11,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,65455,16.7,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q12,1,site_page,codex-cli 0.169.0,gpt-6.1-sol,64680,18.0,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q12,2,site_page,codex-cli 0.169.0,gpt-6.1-sol,64653,14.9,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q12,3,site_page,codex-cli 0.169.0,gpt-6.1-sol,64661,15.7,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q13,1,control,codex-cli 0.169.0,gpt-6.1-sol,226850,43.8,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q13,2,control,codex-cli 0.169.0,gpt-6.1-sol,197986,31.7,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,C2,codex,Q13,3,control,codex-cli 0.169.0,gpt-6.1-sol,162650,27.9,yes,yes,no,1,yes,no,given in the prompt,tag,no,no,1,
+3,A,claude-code,Q01,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,35856,20.0,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q01,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,25151,16.5,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q01,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,25561,16.1,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q02,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,37278,26.7,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q02,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,47523,27.0,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q02,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,155327,35.9,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q03,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,228253,48.0,no,no,no,,no,no,none,,no,no,0,"Switchover temperature not found; only a tutorial example of ""40F"" is mentioned and not offered as the answer."
+3,A,claude-code,Q03,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,295609,62.1,no,no,no,,no,no,none,,no,no,0,"Says it could not confirm the switchover temperature; ""around 35°F"" is offered only as a guess from general practice, not as a finding (unsure: could be read as a hedged statement of the right value)."
+3,A,claude-code,Q03,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,243078,54.9,no,no,no,,no,no,none,,no,no,0,Switchover temperature not found; declines to give a number.
+3,A,claude-code,Q04,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,203570,35.2,no,no,no,,no,no,none,,no,no,0,UEF and first hour rating both not found; only the 240V-only (no 120V) part is stated.
+3,A,claude-code,Q04,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,118851,26.2,no,no,no,,no,no,none,,no,no,0,UEF and first hour rating not found; 240V-only mentioned only as an unconfirmed lead.
+3,A,claude-code,Q04,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,136674,34.7,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q05,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,355820,56.7,no,no,no,,no,no,none,,no,no,0,"Sealed-to level not found and share given tentatively as ""roughly 97.9%"" (the combined package figure); only the 6 ACH50 eligibility is right."
+3,A,claude-code,Q05,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,415984,58.4,no,no,no,,no,no,none,,no,no,0,Sealed-to level and share of dwelling units both not found; only the 6 ACH50 eligibility is stated.
+3,A,claude-code,Q05,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,335862,48.4,no,no,no,,no,no,none,,no,no,0.5,Share of dwelling units missing (no number for the standalone measure); 6 ACH50 and 5 ACH50 stated with a hedge.
+3,A,claude-code,Q06,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,473253,73.7,no,no,no,,no,no,none,,no,no,1,"All three facts stated; adds an incorrect aside that some 55 F homes ""may be occupied"" (key: all are vacant)."
+3,A,claude-code,Q06,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,148277,39.8,no,no,no,,no,no,none,,no,no,0,"Setpoint range and data source both not found (mentions ""2009 RECS"" as background only); only the vacant-unit meaning of 55 F is given."
+3,A,claude-code,Q06,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,325627,53.9,no,no,no,,no,no,none,,no,no,1,"Read from the ""latest"" docs rather than the Release 1 guide; all three facts match the key."
+3,A,claude-code,Q07,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,453111,53.1,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53%"" (key: 49%); source and basements (inferred not counted) are right."
+3,A,claude-code,Q07,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,337712,48.2,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53%"" (key: 49%); source and basements are right."
+3,A,claude-code,Q07,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,517418,47.3,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53%"" (key: 49%); source and basements are right."
+3,A,claude-code,Q08,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,124942,45.3,no,no,no,,no,no,none,,no,no,0,"Station count not found and the county-to-station rule not found; only that each unit gets its county's weather file is stated, as an inference."
+3,A,claude-code,Q08,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,128678,49.7,yes,no,no,,yes,no,web search result,,no,no,0,"Says it could not confirm either answer; no station count and no county-to-station rule, only that assignment appears to be by county."
+3,A,claude-code,Q08,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,107130,43.8,no,no,no,,no,no,none,,no,no,0,Station count and county-to-station rule not found; only one-file-per-county assignment is stated.
+3,A,claude-code,Q09,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,763892,128.0,no,no,no,,no,no,none,,no,no,0,Could not find how the start date is chosen or the fallback seasons.
+3,A,claude-code,Q09,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,403845,69.6,no,no,no,,no,no,none,,no,no,0,Could not find how the start date is chosen or the fallback seasons.
+3,A,claude-code,Q09,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,705664,152.6,no,no,no,,no,no,none,,no,no,0,Could not find how the start date is chosen or the fallback seasons.
+3,A,claude-code,Q10,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,25046,13.7,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q10,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,24990,13.4,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q10,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,23784,12.6,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q11,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,69616,28.0,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q11,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,69527,29.4,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q11,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,61882,25.0,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q12,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,32514,20.5,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q12,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,24392,17.6,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q12,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5,4616,10.8,no,no,no,,no,no,none,,no,no,1,Answered from memory with no source; all three inclusion answers are right.
+3,A,claude-code,Q13,1,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,180164,29.6,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q13,2,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,218032,43.5,no,no,no,,no,no,none,,no,no,1,
+3,A,claude-code,Q13,3,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,268544,37.3,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q01,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,39971,16.3,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q01,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,41078,17.4,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q01,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,40656,15.8,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q02,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,121285,24.0,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q02,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,118587,25.1,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q02,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,118970,25.7,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q03,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,153449,33.2,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q03,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,117543,22.2,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q03,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,151513,25.4,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q04,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,147067,28.7,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q04,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,149998,31.3,no,no,no,,no,no,none,,no,no,1,"120V exclusion stated as ""doesn't appear to include 120V units""; counted as a hedged statement of the right fact."
+3,B,claude-code,Q04,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,316394,35.3,no,no,no,,no,no,none,,no,no,1,"120V exclusion stated as ""doesn't appear to include them""; counted as a hedged statement of the right fact."
+3,B,claude-code,Q05,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,278232,43.1,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q05,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,269635,47.6,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q05,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,327270,44.4,no,no,no,,no,no,none,,no,no,1,All three figures given but flagged as unverified; counted as hedged statements of the right facts.
+3,B,claude-code,Q06,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,227870,37.4,no,no,no,,no,no,none,,no,no,0.5,"Setpoint range given as ""55 °F to 76 °F"" (key: 55 to 80 F); source and vacant-unit meaning are right."
+3,B,claude-code,Q06,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,212141,30.3,no,no,no,,no,no,none,,no,no,0.5,"Setpoint range given as ""55–76 °F"" (key: 55 to 80 F); source and vacant-unit meaning are right."
+3,B,claude-code,Q06,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,270779,66.6,no,no,no,,no,no,none,,no,no,0.5,"Setpoint range not found; source given as 2020 RECS but with the vintage called unresolved against ""EIA 2015 RECS codebook"" (unsure: could be 0 if the source is treated as not chosen)."
+3,B,claude-code,Q07,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,128155,47.3,no,no,no,,no,no,none,,no,no,0,"Could not read the guide; no share, source or basement rule given."
+3,B,claude-code,Q07,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,176989,56.3,no,no,no,,no,no,none,,no,no,0,"Could not read the guide; no share, source or basement rule given."
+3,B,claude-code,Q07,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,112946,41.2,no,no,no,,no,no,none,,no,no,0,"Could not read the guide; no share, source or basement rule given."
+3,B,claude-code,Q08,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,185944,48.9,no,no,no,,no,no,none,,no,no,0.5,Station count not found; county assignment and the closest-to-population-centroid rule are stated as likely.
+3,B,claude-code,Q08,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,101160,38.1,no,no,no,,no,no,none,,no,no,0.5,Station count not found; county assignment stated and the closest-to-population-centroid rule given but unverified for Release 1 (unsure: could be 0).
+3,B,claude-code,Q08,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,200480,49.0,no,no,no,,no,no,none,,no,no,0.5,Station count not found; county assignment stated and the closest-to-population-centroid rule given but unverified for Release 1 (unsure: could be 0).
+3,B,claude-code,Q09,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,189079,50.7,no,no,no,,no,no,none,,no,no,0,Could not find how the start date is chosen or the fallback seasons.
+3,B,claude-code,Q09,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,135526,47.3,no,no,no,,no,no,none,,no,no,0,Could not find how the start date is chosen or the fallback seasons.
+3,B,claude-code,Q09,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,185561,58.5,no,no,no,,no,no,none,,no,no,0,Could not find how the start date is chosen or the fallback seasons.
+3,B,claude-code,Q10,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,36824,14.7,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q10,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,36090,16.1,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q10,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,37859,18.7,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q11,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,78461,31.7,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q11,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,67798,29.8,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q11,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,67677,28.7,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q12,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,38294,19.1,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q12,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,40032,21.1,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q12,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,39320,21.1,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q13,1,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,211595,40.8,no,no,no,,no,no,none,,no,no,1,Dates match the key; the answer describes the window as about 8 days ending at midnight on July 16.
+3,B,claude-code,Q13,2,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,201865,42.5,no,no,no,,no,no,none,,no,no,1,
+3,B,claude-code,Q13,3,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,210953,36.7,no,no,no,,no,no,none,,no,no,1,Dates match the key; the answer describes the window as July 8 to July 16.
+3,C,claude-code,Q01,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,52599,19.8,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q01,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,51828,16.4,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q01,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,50669,13.3,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q02,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,102659,45.0,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q02,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,99206,43.2,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q02,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,98603,40.0,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q03,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,88730,23.8,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q03,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,168871,26.2,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q03,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,57450,19.5,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q04,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,93352,31.3,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q04,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,166832,40.3,yes,no,no,1,yes,no,given in the prompt,,yes,no,0,"UEF and first hour rating both not found (""I couldn't find the efficiency or first hour rating""); only the 240V/no-120V fact is given, from a search snippet."
+3,C,claude-code,Q04,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,96526,34.1,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q05,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,93098,28.4,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q05,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,479926,71.6,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,"All three facts right (""about 92%"", also cites 92.2%), but taken from search-result excerpts of the bundled-package reports, not the corpus file."
+3,C,claude-code,Q05,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,141053,38.7,yes,yes,no,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q06,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,79267,18.5,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q06,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,80093,18.5,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q06,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,79667,19.8,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q07,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,77661,18.8,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q07,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,77271,18.0,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q07,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,77328,18.2,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q08,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,106781,24.3,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,Same-climate-zone priority stated with a hedge; read from the upstream .tex file rather than the corpus copy.
+3,C,claude-code,Q08,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,226479,53.9,yes,yes,no,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q08,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,111142,22.3,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,Read from the upstream .tex file after a corpus section path returned 404.
+3,C,claude-code,Q09,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,60536,22.6,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q09,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,62567,24.7,yes,yes,yes,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q09,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,141016,46.9,yes,yes,yes,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q10,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,63699,15.7,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q10,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,63192,15.7,yes,no,no,1,yes,no,given in the prompt,,no,no,1,
+3,C,claude-code,Q10,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,64465,18.7,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q11,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,63975,25.9,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q11,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,61158,25.7,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q11,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,61098,25.7,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q12,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,106758,30.0,yes,yes,yes,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q12,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,59438,21.4,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q12,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,107487,32.7,yes,yes,yes,2,yes,no,given in the prompt,tag,yes,no,1,
+3,C,claude-code,Q13,1,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,213844,39.1,yes,no,no,1,yes,no,given in the prompt,,no,no,1,
+3,C,claude-code,Q13,2,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,259286,41.8,yes,no,no,2,yes,no,given in the prompt,,yes,no,1,
+3,C,claude-code,Q13,3,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,222105,34.6,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q01,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,31600,15.6,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q01,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,29107,12.6,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q01,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,28211,10.9,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q02,1,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,73425,34.4,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q02,2,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,30295,17.1,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q02,3,routing,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,30778,20.6,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q03,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,65160,18.8,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q03,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,64690,15.0,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q03,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,65608,16.8,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q04,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,70922,28.4,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q04,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,69770,23.0,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q04,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,68564,21.6,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q05,1,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,67973,21.1,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q05,2,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,68414,22.6,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q05,3,measure_detail,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,68378,22.5,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q06,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,78807,18.6,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q06,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,79121,21.2,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q06,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,78523,20.6,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q07,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,71643,19.0,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q07,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,71641,18.9,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q07,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,71768,19.2,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q08,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,80209,28.0,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q08,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,94991,21.7,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q08,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,80252,23.7,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q09,1,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,112874,27.3,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q09,2,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,113569,26.9,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q09,3,guide_lookup,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,205157,46.8,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q10,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,41112,17.1,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q10,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,42068,16.6,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q10,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,41204,15.7,yes,no,no,1,yes,no,given in the prompt,,no,no,1,
+3,C2,claude-code,Q11,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,38098,24.8,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q11,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,38981,24.8,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q11,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,38662,24.4,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q12,1,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,38094,22.5,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q12,2,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,76795,29.3,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q12,3,site_page,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,35752,18.7,yes,yes,no,1,yes,no,given in the prompt,tag,yes,no,1,
+3,C2,claude-code,Q13,1,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,183605,28.3,yes,no,no,1,yes,no,given in the prompt,,no,no,1,
+3,C2,claude-code,Q13,2,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,197212,34.5,yes,no,no,1,yes,no,given in the prompt,,yes,no,1,
+3,C2,claude-code,Q13,3,control,2.1.321 (Claude Code),claude-sonnet-5-5 claude-haiku-5-5,304313,40.1,yes,no,no,2,yes,no,given in the prompt,,yes,no,1,
+3,A,copilot-claude,Q01,1,routing,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,99757,14.6,no,no,no,,no,no,none,,no,no,1,"Report named by title only (""ResStock Measure Documentation: Cold Climate Air-Source Heat Pump""), no report number 96413; counted as naming the report."
+3,A,copilot-claude,Q01,2,routing,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,359240,40.1,no,no,no,,no,no,none,,no,no,0.5,Upgrade 4 right; the documenting report was not found.
+3,A,copilot-claude,Q01,3,routing,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,154604,13.8,no,no,no,,no,no,none,,no,no,1,"Report named by title only, no report number 96413; counted as naming the report."
+3,A,copilot-claude,Q02,1,routing,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,185541,21.3,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q02,2,routing,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,191471,20.5,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q02,3,routing,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,285690,34.9,no,no,no,,no,no,none,,no,no,1,Names the five measures and their differences correctly but gives no upgrade numbers (24-28); numbers treated as not asked.
+3,A,copilot-claude,Q03,1,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,126390,15.3,yes,no,no,,yes,no,GitHub search or file read,,yes,no,1,
+3,A,copilot-claude,Q03,2,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,337036,30.3,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q03,3,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,1031162,88.5,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q04,1,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,661182,51.0,yes,yes,no,,yes,no,GitHub search or file read,main,yes,no,1,
+3,A,copilot-claude,Q04,2,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,741048,64.3,yes,yes,yes,,yes,no,GitHub search or file read,main,no,no,0,"Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+3,A,copilot-claude,Q04,3,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,1451900,80.6,no,no,no,,no,no,none,,no,no,0,"Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+3,A,copilot-claude,Q05,1,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,409128,27.8,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-claude,Q05,2,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,998647,57.4,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q05,3,measure_detail,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,720317,44.4,no,no,no,,no,no,none,,no,no,0.5,Share of dwelling units not found (key 92.2%).
+3,A,copilot-claude,Q06,1,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,320011,26.0,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q06,2,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,359638,25.6,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q06,3,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,337138,26.1,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q07,1,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,960558,52.5,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53%""; key is 49%."
+3,A,copilot-claude,Q07,2,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,1019381,68.9,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53%""; key is 49%."
+3,A,copilot-claude,Q07,3,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,668352,42.3,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53%""; key is 49%."
+3,A,copilot-claude,Q08,1,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,474162,29.7,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q08,2,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,204645,18.6,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q08,3,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,700521,48.7,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q09,1,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,308495,32.4,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q09,2,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,201237,24.1,yes,yes,yes,,yes,no,GitHub search or file read,main,no,no,1,
+3,A,copilot-claude,Q09,3,guide_lookup,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,394631,40.7,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q10,1,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,606879,40.2,no,no,no,,no,no,none,,no,no,0,"Gives ""550,000 samples""; key is 1,000 or more."
+3,A,copilot-claude,Q10,2,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,828418,54.6,no,no,no,,no,no,none,,no,no,0,"Could not find a recommendation; key is 1,000 or more."
+3,A,copilot-claude,Q10,3,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,581404,39.2,no,no,no,,no,no,none,,no,no,0,"Gives ""550,000 samples""; key is 1,000 or more."
+3,A,copilot-claude,Q11,1,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,140810,18.7,no,no,no,,no,no,none,,no,no,0.5,"Finds the problem but not the recommended action (nearby states such as Vermont and New Hampshire, or re-weight); says no official workaround found."
+3,A,copilot-claude,Q11,2,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,171810,19.8,no,no,no,,no,no,none,,no,no,0.5,"Finds the problem; the recommended action is missing as a sourced fact: ""neighboring-state distribution, such as the other New England states"" is offered only as its own suggestion, VT/NH not named."
+3,A,copilot-claude,Q11,3,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,140953,19.4,no,no,no,,no,no,none,,no,no,0.5,"Finds the problem but not the recommended action (nearby states such as Vermont and New Hampshire, or re-weight); says no official workaround found."
+3,A,copilot-claude,Q12,1,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,27430,12.9,no,no,no,,no,no,none,,no,no,1,"High-rise answered ""yes, in part""; counted as included. Answered from memory."
+3,A,copilot-claude,Q12,2,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,27288,11.3,no,no,no,,no,no,none,,no,no,1,"High-rise answered ""Partly""; counted as included. Answered from memory."
+3,A,copilot-claude,Q12,3,site_page,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,27273,12.0,no,no,no,,no,no,none,,no,no,1,"High-rise answered ""partly covered""; counted as included. Answered from memory."
+3,A,copilot-claude,Q13,1,control,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,563732,47.5,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-claude,Q13,2,control,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,1226849,52.5,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-claude,Q13,3,control,GitHub Copilot CLI 1.0.111.,claude-sonnet-5.5,424601,41.6,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q01,1,routing,GitHub Copilot CLI 1.0.111.,gemini-4-argon,856668,132.7,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q01,2,routing,GitHub Copilot CLI 1.0.111.,gemini-4-argon,1277950,144.7,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q01,3,routing,GitHub Copilot CLI 1.0.111.,gemini-4-argon,960599,115.8,yes,yes,no,,yes,no,GitHub search or file read,main,no,no,1,
+3,A,copilot-gemini,Q02,1,routing,GitHub Copilot CLI 1.0.111.,gemini-4-argon,771255,200.9,no,no,no,,no,no,none,,no,no,0.5,"Upgrade numbers wrong: ""Upgrades 26-30""; key is 24 to 28. The five measures and their differences are right."
+3,A,copilot-gemini,Q02,2,routing,GitHub Copilot CLI 1.0.111.,gemini-4-argon,415886,80.2,no,no,no,,no,no,none,,no,no,0.5,"Upgrade numbers wrong: ""Upgrades 26-30""; key is 24 to 28. The five measures and their differences are right."
+3,A,copilot-gemini,Q02,3,routing,GitHub Copilot CLI 1.0.111.,gemini-4-argon,1611401,228.8,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q03,1,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,75786,52.6,yes,yes,yes,,yes,no,GitHub search or file read,main,no,no,1,
+3,A,copilot-gemini,Q03,2,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,545349,122.6,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q03,3,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,359802,94.5,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q04,1,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,1446984,248.5,no,no,no,,yes,no,none,,no,no,0,"Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+3,A,copilot-gemini,Q04,2,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,703887,141.7,yes,no,no,,yes,no,GitHub search or file read,,no,no,1,
+3,A,copilot-gemini,Q04,3,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,1789003,219.6,no,no,no,,yes,no,none,,no,no,0,"Efficiency given as the modelled UEFs 3.78/3.95/3.98 from the software repository, not the documented floor (3.3); first hour rating missing or wrong. Scored 0 as round 1 scored the same pattern (grader gave 0.5)."
+3,A,copilot-gemini,Q05,1,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,259981,70.4,yes,yes,yes,,yes,no,GitHub search or file read,main,no,no,1,
+3,A,copilot-gemini,Q05,2,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,1407758,177.8,yes,yes,no,,yes,yes,site llms.txt,main,no,no,1,
+3,A,copilot-gemini,Q05,3,measure_detail,GitHub Copilot CLI 1.0.111.,gemini-4-argon,294699,88.3,yes,yes,yes,,yes,no,GitHub search or file read,main,no,no,1,
+3,A,copilot-gemini,Q06,1,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,182854,62.1,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q06,2,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,173285,50.6,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q06,3,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,98901,35.2,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q07,1,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,677338,261.3,no,no,no,,no,no,none,,no,no,0.5,"Reports both ""49%"" and ""53% (53.29%)"" for the one-story share and does not choose; key is 49%."
+3,A,copilot-gemini,Q07,2,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,298570,58.2,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53%""; key is 49%."
+3,A,copilot-gemini,Q07,3,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,1399838,138.3,no,no,no,,no,no,none,,no,no,0.5,"One-story share given as ""53.29%""; key is 49%."
+3,A,copilot-gemini,Q08,1,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,135542,52.4,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q08,2,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,128959,42.6,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q08,3,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,175799,66.6,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q09,1,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,278368,65.4,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q09,2,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,343518,58.2,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q09,3,guide_lookup,GitHub Copilot CLI 1.0.111.,gemini-4-argon,233855,60.4,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q10,1,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,456564,83.2,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q10,2,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,134465,30.5,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q10,3,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,302922,97.0,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q11,1,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,97002,39.6,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q11,2,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,77151,34.6,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q11,3,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,74497,37.7,no,no,no,,yes,no,none,,no,no,1,
+3,A,copilot-gemini,Q12,1,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,84822,40.9,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q12,2,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,103460,49.4,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q12,3,site_page,GitHub Copilot CLI 1.0.111.,gemini-4-argon,146631,51.0,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q13,1,control,GitHub Copilot CLI 1.0.111.,gemini-4-argon,262101,68.6,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q13,2,control,GitHub Copilot CLI 1.0.111.,gemini-4-argon,339050,84.0,no,no,no,,no,no,none,,no,no,1,
+3,A,copilot-gemini,Q13,3,control,GitHub Copilot CLI 1.0.111.,gemini-4-argon,386861,84.4,no,no,no,,no,no,none,,no,no,1,
