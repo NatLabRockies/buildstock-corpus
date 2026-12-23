@@ -70,6 +70,12 @@ committed, so a fresh clone already has the corpus — see below. Do not begin w
 `bsc fetch`: it re-downloads every source PDF and can invalidate the hand-authored overlay
 hash pins that let a transcribed table prove it matches its source.
 
+To add or refresh one source and leave the rest exactly as fetched, name it:
+`uv run bsc fetch --product $P --release $REL --source oedi_release` (repeatable). The other
+sources' input hashes and every clone they read stay as `fetch_state.json` recorded them.
+This is how the OEDI data lake sources are fetched: they download a few files from the
+public bucket and clone nothing.
+
 ## Reading the corpus
 
 Start at **`processed/<product>/<release>/CORPUS_MAP.md`**. It lists every document with its
@@ -199,7 +205,7 @@ Release with that entry as its notes. A tag whose tree fails gets no Release.
 
 ## Layout
 
-- `sources/<product>_<release>.yaml` — source registry (repos, tag, measure URLs)
+- `sources/<product>_<release>.yaml` — source registry (repos, tag, measure URLs, OEDI data lake files)
 - `raw/<product>/<release>/` — downloaded originals (gitignored)
 - `processed/<product>/<release>/` — clean markdown, referenced image assets, `CORPUS_MAP.md`, `index.json`, `sections.json`, `sections/`, `chunks/`, `crosswalk.json`, `chunks.jsonl`, `manifest.json`
   - `sections/<source_id>/<document stem>/<NN>-<slug>.md` — every H2 of every document as its

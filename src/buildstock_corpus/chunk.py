@@ -11,6 +11,24 @@ from dataclasses import dataclass, field
 from .normalize import Document
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+_FENCE_RE = re.compile(r"^\s*(```|~~~)")
+
+
+def heading_matches(lines):
+    """(0-based index, match) for every heading line in `lines`, fenced code aside.
+
+    A line starting with `#` inside a fenced code block is a comment in that code, not a
+    heading: read as one, it would cut a section in two and file the rest of the block
+    under a heading no document has. The OEDI data lake's README and known-issues file
+    each carry such a line. sections.py finds headings through this same function, so a
+    section there is still the section a chunk is filed under.
+    """
+    in_fence = False
+    for i, line in enumerate(lines):
+        if _FENCE_RE.match(line):
+            in_fence = not in_fence
+        elif not in_fence and (m := _HEADING_RE.match(line)):
+            yield i, m
 
 
 @dataclass
@@ -53,8 +71,10 @@ def _split_sections(body: str) -> list[_Section]:
             sections.append(_Section(breadcrumb(), current.copy(), current_start))
         current.clear()
 
-    for i, line in enumerate(body.splitlines()):
-        m = _HEADING_RE.match(line)
+    lines = body.splitlines()
+    headings = dict(heading_matches(lines))
+    for i, line in enumerate(lines):
+        m = headings.get(i)
         if m:
             flush()
             level = len(m.group(1))

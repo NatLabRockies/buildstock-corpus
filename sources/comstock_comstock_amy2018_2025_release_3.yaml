@@ -97,3 +97,39 @@ sources:
       - https://www.nlr.gov/docs/fy24osti/87746.pdf
       - https://www.nlr.gov/docs/fy24osti/89653.pdf
       - https://www.nlr.gov/docs/fy25osti/92766.pdf
+
+  # The OEDI data lake, where the dataset itself is published: a public S3 bucket. These two
+  # sources hold what the bucket says about the data, so "what does this column mean, in what
+  # unit" and "where is the file for this state" have an answer a reader can cite. Nothing is
+  # cloned; `bsc fetch --source <id>` downloads the files named here and records the S3
+  # version id each was served under. Status dataset_file: published with the data, no OSTI
+  # number, not on the ComStock site (added 2026-12-23; see status.py).
+  #
+  # The collection-level documents, shared by every ComStock and ResStock release on the
+  # data lake. README.md is the page the site's Data page links to; it sends readers on to
+  # AGENT_GUIDE.md (how object keys are built) and KNOWN_ISSUES.md (defects per release).
+  - id: oedi_data_lake
+    type: oedi
+    status: dataset_file
+    base_url: https://oedi-data-lake.s3.amazonaws.com/nrel-pds-building-stock/end-use-load-profiles-for-us-building-stock/
+    files:
+      - README.md
+      - AGENT_GUIDE.md
+      - KNOWN_ISSUES.md
+
+  # This release's own folder, 2025/comstock_amy2018_release_3: its README, the two
+  # dictionaries (every column with its type, unit and description; every enumeration with
+  # its meaning), the upgrade id -> name lookup, and a listing of the folder tree with one
+  # real example path per kind of file, walked from the bucket at fetch time.
+  - id: oedi_release
+    type: oedi
+    status: dataset_file
+    base_url: https://oedi-data-lake.s3.amazonaws.com/nrel-pds-building-stock/end-use-load-profiles-for-us-building-stock/2025/comstock_amy2018_release_3/
+    files:
+      - README.md
+      - data_dictionary.tsv
+      - enumeration_dictionary.tsv
+      - upgrades_lookup.json
+    folder_listing: folder_structure.json
+    # The data lake's folder viewer for this release: the same link the site's Data page gives.
+    browse_url: https://data.openei.org/s3_viewer?bucket=oedi-data-lake&prefix=nrel-pds-building-stock%2Fend-use-load-profiles-for-us-building-stock%2F2025%2Fcomstock_amy2018_release_3%2F

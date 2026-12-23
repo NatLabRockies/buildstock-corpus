@@ -109,12 +109,26 @@ def _workspace(work_dir: Path | None) -> None:
 def fetch(
     product: ProductOpt = None,
     release: ReleaseOpt = None,
+    source: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--source",
+            help="Fetch only this source id (repeatable), leaving every other source's "
+            "record in fetch_state.json as it is. Use it to add or refresh one source, e.g. "
+            "the OEDI data lake files, without moving the site clone or re-downloading the "
+            "measure PDFs.",
+        ),
+    ] = None,
 ) -> None:
     """Download and hash raw sources for a release."""
     from . import fetch as _fetch
 
     product, release = _target(product, release)
-    _fetch.fetch_release(product, release)
+    try:
+        _fetch.fetch_release(product, release, only=source or None)
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"fetch: {exc}", file=sys.stderr)
+        raise typer.Exit(code=1)
 
 
 @app.command()

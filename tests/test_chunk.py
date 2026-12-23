@@ -151,3 +151,36 @@ def test_line_offset_shifts_every_range_and_corpus_version_is_carried():
         assert b.metadata["corpus_version"] == "comstock_amy2018_2025_release_3-v1"
         assert "corpus_version" not in a.metadata
         assert a.id == b.id and a.text == b.text  # ids and texts are untouched by either
+
+
+FENCED = """\
+# Access
+
+## Download
+
+Run this:
+
+```bash
+# list the release folder
+aws s3 ls --no-sign-request s3://oedi-data-lake/
+## still a comment
+```
+
+After the block.
+
+## Next
+
+Text.
+"""
+
+
+def test_a_hash_line_inside_a_code_block_is_not_a_heading():
+    """The OEDI README's shell examples carry `# comment` lines; read as headings they
+    would file the rest of the block under a section no document has."""
+    chunks = chunk_document(_doc(title="Access", body=FENCED))
+    sections = {c.metadata["section"] for c in chunks}
+    assert sections == {"Access > Download", "Access > Next"}
+    download = "\n".join(c.text for c in chunks if c.metadata["section"] == "Access > Download")
+    assert "# list the release folder" in download and "## still a comment" in download
+    assert "After the block." in download
+

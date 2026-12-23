@@ -307,3 +307,93 @@ def test_pdf_table_mode_must_be_fast_or_accurate(tmp_path, monkeypatch):
                 "    pdf_table_mode: thorough"
             ),
         )
+
+
+# --- oedi sources: files read from the data lake, nothing cloned ---------------------------
+
+OEDI = textwrap.dedent(
+    f"""\
+    product: comstock
+    release: "{RELEASE}"
+    sources:
+      - id: oedi_release
+        type: oedi
+        {{body}}
+    """
+)
+
+OEDI_OK = (
+    "status: dataset_file\n"
+    "    base_url: https://bucket.s3.amazonaws.com/eulp/2025/comstock_amy2018_release_3/\n"
+    "    files: [README.md, data_dictionary.tsv, upgrades_lookup.json]\n"
+    "    folder_listing: folder_structure.json\n"
+    "    browse_url: https://data.openei.org/s3_viewer?bucket=bucket&prefix=eulp%2F"
+)
+
+
+def _oedi_registry(tmp_path, monkeypatch, body=OEDI_OK):
+    path = tmp_path / "sources.yaml"
+    path.write_text(OEDI.format(body=body), encoding="utf-8")
+    monkeypatch.setattr(R, "sources_file", lambda p, r: path)
+    return R.load_registry("comstock", RELEASE)
+
+
+def test_oedi_source_loads_without_a_repo(tmp_path, monkeypatch):
+    src = _oedi_registry(tmp_path, monkeypatch).by_id("oedi_release")
+    assert (src.repo, src.git_ref) == ("", "")
+    assert src.status == "dataset_file"
+    assert src.files == ["README.md", "data_dictionary.tsv", "upgrades_lookup.json"]
+    assert src.folder_listing == "folder_structure.json"
+    assert src.base_url.endswith("/comstock_amy2018_release_3/")
+
+
+@pytest.mark.parametrize(
+    "old, new, message",
+    [
+        ("status: dataset_file", "status: dataset", "status 'dataset' must be one of"),
+        ("status: dataset_file\n    ", "", "status None must be one of"),
+        ("release_3/\n", "release_3\n", "base_url must be an absolute https URL of a bucket folder"),
+        ("https://bucket", "http://bucket", "base_url must be an absolute https URL"),
+        ("release_3/\n", "release_3/?versionId=1\n", "base_url must"),
+        ("README.md,", "../README.md,", "must be a relative path under base_url"),
+        ("README.md,", "README.pdf,", "cannot convert 'README.pdf'"),
+        ("README.md,", "README.md, README.tsv,", "two entries share one output name"),
+        ("folder_listing: folder_structure.json", "folder_listing: listing/tree.json",
+         "folder_listing must be a .json file name"),
+        ("    browse_url: https://data.openei.org/s3_viewer?bucket=bucket&prefix=eulp%2F", "",
+         "a folder_listing needs browse_url"),
+        ("status: dataset_file", "status: dataset_file\n    repo: https://example.org/x.git",
+         "must not set repo or git_ref"),
+    ],
+)
+def test_oedi_source_mistakes_are_rejected_at_load(tmp_path, monkeypatch, old, new, message):
+    assert old in OEDI_OK
+    with pytest.raises(ValueError, match=message):
+        _oedi_registry(tmp_path, monkeypatch, body=OEDI_OK.replace(old, new))
+
+
+def test_oedi_source_needs_something_to_read(tmp_path, monkeypatch):
+    body = "status: dataset_file\n    base_url: https://bucket.s3.amazonaws.com/eulp/"
+    with pytest.raises(ValueError, match="names no files and no folder_listing"):
+        _oedi_registry(tmp_path, monkeypatch, body=body)
+
+
+def test_a_cloned_source_still_needs_its_repo_and_ref(tmp_path, monkeypatch):
+    body = "type: markdown\n    doc_glob: 'docs/**/*.md'\n    status: site_page\n    site_url: https://example.org/site"
+    path = tmp_path / "sources.yaml"
+    path.write_text(OEDI.format(body=body).replace("    type: oedi\n", "", 1), encoding="utf-8")
+    monkeypatch.setattr(R, "sources_file", lambda p, r: path)
+    with pytest.raises(ValueError, match="needs a repo and a git_ref"):
+        R.load_registry("comstock", RELEASE)
+
+
+def test_the_real_comstock_registry_reads_the_data_lake_at_two_levels():
+    reg = R.load_registry("comstock", RELEASE)
+    lake, release = reg.by_id("oedi_data_lake"), reg.by_id("oedi_release")
+    assert lake.status == release.status == "dataset_file"
+    # The release folder sits under the data lake folder, named as OEDI names this release.
+    assert release.base_url == lake.base_url + "2025/comstock_amy2018_release_3/"
+    assert lake.base_url.startswith("https://oedi-data-lake.s3.amazonaws.com/")
+    assert "README.md" in lake.files and "README.md" in release.files
+    assert {"data_dictionary.tsv", "enumeration_dictionary.tsv", "upgrades_lookup.json"} <= set(release.files)
+    assert release.folder_listing == "folder_structure.json" and lake.folder_listing is None

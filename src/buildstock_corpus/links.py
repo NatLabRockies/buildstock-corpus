@@ -6,11 +6,15 @@ be one fetch away in the manifest (W2.2). Two links do that:
 
   source_url       the upstream file at the commit the corpus was built from -- a GitHub
                    file URL carrying the commit hash, so it resolves to the same bytes
-                   next year. For a document fetched from OSTI it is the OSTI URL.
+                   next year. For a document fetched from OSTI it is the OSTI URL. For a
+                   file from the OEDI data lake it is the object's URL with the S3 version
+                   id it was served under, which the bucket keeps after the file is replaced.
   publication_url  the human-readable publication a reader should be sent to: the live
                    product-site page for a site page, the file the site serves for a
                    site-served PDF, the release's reference-documentation PDF for a
-                   technical-reference chapter, and the OSTI URL for an OSTI report.
+                   technical-reference chapter, the OSTI URL for an OSTI report, and for a
+                   data lake file the object's plain URL (for the folder listing, the data
+                   lake's folder viewer).
 
 Everything here is pure string building from facts the build already holds (the clone
 record's repo and sha, the source registry's site_url / publication_url, the fetch
@@ -112,6 +116,13 @@ def artifact_urls(source_path: str, src, src_state: dict, clone: dict | None) ->
     live site page (markdown), the file the site serves (any other repo file), or, for a
     latex source, the one publication the registry names for all its chapters.
     """
+    if src.type == "oedi":
+        # Fetch resolved both when it downloaded the file: the version id comes from the
+        # response that carried the bytes, so it cannot be rebuilt here (see fetch._fetch_oedi).
+        for e in src_state.get("inputs") or []:
+            if e.get("path") == source_path:
+                return e["source_url"], e["publication_url"]
+        raise ValueError(f"{src.id}: no fetch record for {source_path}; cannot build source_url")
     external = [e["url"] for e in src_state.get("external_pdfs", []) if e.get("path") == source_path and e.get("url")]
     if external:
         url = canonical_url(src, external, source_path)

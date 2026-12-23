@@ -112,6 +112,30 @@ def test_clone_sourced_document_without_a_clone_record_is_an_error():
         artifact_urls("docs/a.md", MEASURES, STATE, None)
 
 
+# --- oedi: both links were settled when the file was downloaded ----------------------------
+
+OEDI_BASE = "https://oedi-data-lake.s3.amazonaws.com/eulp/2025/comstock_amy2018_release_3/"
+OEDI = Source(id="oedi_release", type="oedi", status="dataset_file", base_url=OEDI_BASE,
+              files=["data_dictionary.tsv"])
+OEDI_STATE = {"inputs": [{
+    "path": "data_dictionary.tsv", "sha256": "x",
+    "source_url": f"{OEDI_BASE}data_dictionary.tsv?versionId=abc.DEF",
+    "publication_url": f"{OEDI_BASE}data_dictionary.tsv",
+}]}
+
+
+def test_oedi_file_source_is_the_pinned_version_and_publication_the_plain_url():
+    src, pub = artifact_urls("data_dictionary.tsv", OEDI, OEDI_STATE, None)
+    assert src == f"{OEDI_BASE}data_dictionary.tsv?versionId=abc.DEF"
+    assert pub == f"{OEDI_BASE}data_dictionary.tsv"
+    assert L.is_absolute_https(src) and L.is_absolute_https(pub)
+
+
+def test_oedi_document_without_a_fetch_record_is_an_error():
+    with pytest.raises(ValueError, match="no fetch record"):
+        artifact_urls("README.md", OEDI, OEDI_STATE, None)
+
+
 # --- canonical URLs: one file linked under several spellings --------------------------------
 
 ALIASED = Source(
