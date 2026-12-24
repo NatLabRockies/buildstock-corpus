@@ -62,9 +62,15 @@ local build (8 documents):
 Files are transcribed as published, including where the data lake's wording differs from
 the reference documentation (its definition of `weight`, for one).
 
-The folder of the 2026 release, `2026/comstock_amy2018_release_1`, holds the same four files
-(listed 2026-12-24). It also holds `measure_name_crosswalk.csv` and `citation.txt`, which
-this source type does not read, and a `manifest.json` it has not been tried on.
+Also tried on the folder of the 2026 release, `2026/comstock_amy2018_release_1`, on
+2026-12-24, outside the repository: the same four files are there and all eight documents
+convert without a warning (the release README is 40 KB as markdown, the data dictionary
+334 KB with 1,332 columns). That dictionary has 39 new `applicability.<measure>` columns,
+one per measure. A family whose every column is `family.name`, with nothing after it, is
+filed under one heading the way `in.*` is, so they are one group of 39 and the dictionary
+has 23 headings; the 2025 dictionary renders exactly as before. The 2026 folder also holds
+`measure_name_crosswalk.csv` and `citation.txt`, which this source type does not read, and
+a `manifest.json` it has not been tried on.
 
 ### The FAQ becomes addressable by question
 

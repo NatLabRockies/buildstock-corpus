@@ -135,18 +135,37 @@ def read_tsv(text: str) -> tuple[list[str], list[str], list[dict[str, str]]]:
     return comments, header, rows
 
 
-def _group_key(field_name: str) -> str:
-    """The heading a column is filed under: `in` for an input, the first two name parts
-    for anything else that has a prefix (`out.electricity`, `calc.weighted`), and "" for a
-    column with no prefix at all (`bldg_id`, `weight`).
+_ONE_GROUP_FAMILIES = frozenset({"in"})
 
-    Inputs stop at one part because their second part is the characteristic itself
-    (`in.vintage`), which would make a group of every column.
+
+def _one_group_families(field_names: list[str]) -> frozenset[str]:
+    """The name families (first name part) that are filed under one heading each.
+
+    `in` always: an input's second part is the characteristic itself (`in.vintage`), which
+    would make a group of every column. And any family whose every column is
+    `family.name` with nothing after it, for the same reason: the 2026 ComStock release has
+    39 `applicability.<measure>` columns, one per measure, and they read as one list. A
+    family with even one deeper name (`calc.segment` beside `calc.weighted.sqft`) keeps its
+    two-part groups.
+    """
+    dots: dict[str, set[int]] = {}
+    for name in field_names:
+        parts = name.split(".")
+        if len(parts) >= 2 and parts[0]:
+            dots.setdefault(parts[0], set()).add(name.count("."))
+    return _ONE_GROUP_FAMILIES | {family for family, seen in dots.items() if seen == {1}}
+
+
+def _group_key(field_name: str, one_group: frozenset[str] = _ONE_GROUP_FAMILIES) -> str:
+    """The heading a column is filed under: the family alone for a family in `one_group`
+    (`in`, see `_one_group_families`), the first two name parts for anything else that has
+    a prefix (`out.electricity`, `calc.weighted`), and "" for a column with no prefix at
+    all (`bldg_id`, `weight`).
     """
     parts = field_name.split(".")
     if len(parts) < 2 or not parts[0]:
         return ""
-    return parts[0] if parts[0] == "in" else ".".join(parts[:2])
+    return parts[0] if parts[0] in one_group else ".".join(parts[:2])
 
 
 _NO_PREFIX_HEADING = "Columns without a prefix"
@@ -163,8 +182,9 @@ def render_data_dictionary(text: str, title: str, file_name: str) -> str:
     only where the TSV lists some; the note above the groups says so.
 
     Groups are H2 headings, so each is also its own section file: `in.*` for the inputs,
-    then the first two name parts of everything else (`out.electricity.*`). The names and
-    their order are the file's own.
+    then the first two name parts of everything else (`out.electricity.*`), except that a
+    family of one-level names is one group (`applicability.*`; see `_one_group_families`).
+    The names and their order are the file's own.
     """
     comments, header, rows = read_tsv(text)
     name_col = "field_name"
@@ -176,9 +196,10 @@ def render_data_dictionary(text: str, title: str, file_name: str) -> str:
     }
     flags = [h for h in header if h not in (name_col, *known) and h not in constant]
 
+    one_group = _one_group_families([r[name_col] for r in rows])
     groups: dict[str, list[dict[str, str]]] = {}
     for r in rows:
-        groups.setdefault(_group_key(r[name_col]), []).append(r)
+        groups.setdefault(_group_key(r[name_col], one_group), []).append(r)
     ordered = ([""] if "" in groups else []) + [g for g in groups if g]
 
     out = [

@@ -108,6 +108,36 @@ def test_data_dictionary_is_one_paragraph_per_column_grouped_by_prefix():
     assert "1 column whose name starts with `calc.weighted.`." in body
 
 
+def test_a_family_of_one_level_names_is_one_group_not_one_per_column():
+    # The 2026 ComStock dictionary has 39 `applicability.<measure>` columns. Filed by their
+    # first two name parts each would be a heading, and a section file, of its own.
+    head = "field_name\tdata_type\tunits\tfield_description\tallowable_enumerations\n"
+    rows = [
+        "bldg_id\tinteger\tn/a\tBuilding id.\tn/a",
+        "applicability.light_led\tboolean\tn/a\tLED measure applicable.\tn/a",
+        "applicability.hvac_dcv\tboolean\tn/a\tDCV measure applicable.\tn/a",
+        "applicability.add_pvwatts\tboolean\tn/a\tPV measure applicable.\tn/a",
+        "calc.segment\tstring\tn/a\tSegment.\tn/a",
+        "calc.weighted.sqft\tfloat\tft2\tWeighted area.\tn/a",
+        "out.electricity.total.energy_consumption..kwh\tfloat\tkwh\tTotal.\tn/a",
+    ]
+    body = O.render_tsv(head + "\n".join(rows) + "\n", "Data dictionary", "data_dictionary.tsv")
+    assert _heads(body) == [
+        "# Data dictionary",
+        "## Columns without a prefix",
+        "## applicability.*",
+        # one deeper name in the family keeps its two-part groups
+        "## calc.segment.*",
+        "## calc.weighted.*",
+        "## out.electricity.*",
+    ]
+    assert "3 columns whose name starts with `applicability.`." in body
+    paragraphs = body.split("\n\n")
+    for name in ("applicability.light_led", "applicability.hvac_dcv", "applicability.add_pvwatts"):
+        assert len([p for p in paragraphs if p.startswith(f"`{name}` (")]) == 1, name
+    assert O._one_group_families(["in.a.b", "in.c", "x.y", "x.z", "plain"]) == {"in", "x"}
+
+
 def test_enumeration_dictionary_is_one_heading_per_column():
     body = O.render_tsv(ENUM_TSV, "Enumerations", "enumeration_dictionary.tsv")
     assert _heads(body) == ["# Enumerations", "## in.hvac_system_type", "## in.vintage"]
