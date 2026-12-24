@@ -132,6 +132,37 @@ next release carries over unchanged.
   new fingerprint or, where the new grid is right, turned into a `checked:` entry
   (`overlays/README.md`). The 861 figure descriptions and the other 51 tables applied
   unchanged.
+
+  **Done ahead of the release, on 2026-12-24**, in
+  `overlays/comstock_comstock_amy2018_2026_release_1/`: the 57 sidecars of 2025 release 3
+  with the new release id, and the two sidecars above derived again from the ACCURATE-mode
+  grids, each grid compared with the PDF's text layer and a render of its page. The folder
+  is not used by any build until that release has a registry (its `README.md` says what is
+  left to do).
+  - Still wrong, pinned to the new grid with a `why` that describes it: Tables 5, 6, 10
+    and 12 of 96598, and Tables 1 and 2 of the PV report.
+  - Now right, recorded under `checked:` and no longer replaced: Tables 11 and 13 of 96598
+    (every value under the right label; the header is flattened) and Table 5 of the PV
+    report (ACCURATE mode carries the zone 1 column that FAST mode dropped).
+  - **Newly wrong: Table 8 of the PV report.** FAST mode had it right; ACCURATE mode
+    displaces two cells, as it does in the identical Table 2 grid. It had no entry, so no
+    warning named it. It has one now.
+
+  A trial build of 2025 release 3 with these sidecars standing in for its own applied all
+  of them without a warning and passed `bsc validate`: 58 hand-authored tables, 3 checked
+  tables, 861 figure descriptions, 2 text repairs.
+- **The other tables of the measure PDFs are unchecked.** ComStock's overlays cover tables
+  that were missing and the ones above; no other table of the 53 measure PDFs has been
+  compared with its page, in either table mode. ACCURATE mode changes every grid, and
+  Table 8 above shows that it can break a table FAST mode had right without anything
+  reporting it. Whether the next release checks every table, as ResStock's did
+  (`overlays/README.md`, "Checking every table and figure: the ResStock method"), is open.
+- **The PV report has a new address.** The measures page now links pkg_0012 as OSTI report
+  99409 where it linked a draft PDF in `assets/files/`. The next build will read
+  `measure_pdfs/99409.pdf`, and the sidecar written for the draft
+  (`assets/files/ComStock Measure Doc_PV with Roof Insulation.yaml`) will match no document:
+  a sidecar without a document is skipped silently. It has to be moved to
+  `measure_pdfs/99409.yaml` and pinned again against the published PDF.
 - **Site pages with `<details>` blocks become headings**, with the content beneath as
   markdown, the way ResStock's pages are. Four pages besides the FAQ: `docs/publications.md`
   (3 sections where there was one), `docs/resources/resources.md`,
