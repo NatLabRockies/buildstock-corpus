@@ -10,6 +10,10 @@ The cache stores one directory per PDF (keyed by sha256) containing the markdown
 docling extracted from embedded figures, and a pipeline.json recording the conversion options
 that produced it. Old single-file caches, and caches whose options no longer match, are
 detected and re-converted automatically on the next build.
+
+Only a conversion docling finished cleanly is cached. docling returns a document even when
+some pages failed to convert, so its status and error list are checked first and anything
+short of a clean success raises (see _require_complete).
 """
 
 from __future__ import annotations
@@ -260,15 +264,83 @@ def _detach_footnotes(document) -> int:
     return released
 
 
+class IncompleteConversionError(RuntimeError):
+    """docling returned a document for a PDF it did not convert cleanly from end to end."""
+
+
+_MAX_ERRORS_SHOWN = 8  # a timeout can fail every remaining page; the page list stays whole
+
+
+def _describe_error(error) -> str:
+    """One docling ErrorItem as 'page 13: std::bad_alloc (model/preprocess)'.
+
+    Read with getattr so a renamed field in a later docling costs detail in the message,
+    never the refusal itself.
+    """
+    page = getattr(error, "page_no", None)
+    component = getattr(error, "component_type", None)
+    origin = "/".join(
+        str(part)
+        for part in (getattr(component, "value", component), getattr(error, "module_name", None))
+        if part
+    )
+    text = " ".join(str(getattr(error, "error_message", "") or error).split())[:200]
+    where = f"page {page}" if page is not None else "document"
+    return f"{where}: {text}" + (f" ({origin})" if origin else "")
+
+
+def _require_complete(result, abs_path: Path) -> None:
+    """Raise unless docling finished the whole PDF: status SUCCESS and no recorded error.
+
+    `convert` raises on its own only when it has no document to give. When single pages
+    fail it still returns one, built from the pages that worked, with the status
+    PARTIAL_SUCCESS and an ErrorItem per failed page; the only other trace is a line in the
+    log. Saved, that markdown reads like the whole report and would be cached as it, so
+    every later build would publish a report that is short by those pages. It happened on
+    2026-12-23: two converters running at once ran out of memory (std::bad_alloc) on a few
+    pages of three ComStock measure reports, and only the log and a word count against an
+    older cache gave it away. Raising here means nothing is cached (see _cache_dir_for) and
+    the build names the PDF, its status and the pages (see load_pdf_docs).
+
+    An error list beside a SUCCESS status is refused as well: docling records an error for
+    something it could not do, and which of those cost text is not this module's to guess.
+    """
+    from docling.datamodel.base_models import ConversionStatus
+
+    errors = list(getattr(result, "errors", None) or [])
+    if result.status == ConversionStatus.SUCCESS and not errors:
+        return
+
+    status = getattr(result.status, "value", result.status)
+    pages = sorted({p for p in (getattr(e, "page_no", None) for e in errors) if p is not None})
+    if not errors:
+        summary = "no errors listed"
+    elif pages:
+        summary = f"{len(errors)} error(s), page(s) {', '.join(map(str, pages))}"
+    else:
+        summary = f"{len(errors)} error(s), no page numbers given"
+    details = "; ".join(_describe_error(e) for e in errors[:_MAX_ERRORS_SHOWN])
+    if len(errors) > _MAX_ERRORS_SHOWN:
+        details += f"; and {len(errors) - _MAX_ERRORS_SHOWN} more"
+    raise IncompleteConversionError(
+        f"incomplete conversion of {abs_path.name}: status {status}, {summary}"
+        + (f" -- {details}" if details else "")
+    )
+
+
 def _convert_into(abs_path: Path, dest: Path) -> None:
     """Convert one PDF into dest/document.md plus dest/images/ for embedded figures.
 
     docling's save_as_markdown writes the image files itself and points the markdown at
     them; the refs are then relativized so the cache stays portable.
+
+    Raises IncompleteConversionError, before anything is written, when docling did not
+    finish the PDF cleanly (see _require_complete).
     """
     from docling_core.types.doc import ImageRefMode
 
     result = _get_converter().convert(str(abs_path))
+    _require_complete(result, abs_path)
     _detach_footnotes(result.document)
     dest.mkdir(parents=True, exist_ok=True)
     md_path = dest / CACHE_MD_NAME
@@ -308,7 +380,9 @@ def _cache_dir_for(spec: PdfSpec) -> Path:
     _pipeline_options() re-converts instead of silently applying to nothing.
 
     Writes to a temp sibling and renames, so an interrupted conversion can't leave a
-    half-populated directory that later looks like a valid cache hit.
+    half-populated directory that later looks like a valid cache hit. The same holds for a
+    conversion docling did not finish (IncompleteConversionError): the staging dir is
+    removed, nothing is cached, and the next build converts the PDF again.
     """
     cached = PDF_CACHE / spec.sha256
     if (cached / CACHE_MD_NAME).is_file():
@@ -373,7 +447,10 @@ def load_pdf_docs(
             cache_dir = _cache_dir_for(spec)
             md = (cache_dir / CACHE_MD_NAME).read_text(encoding="utf-8")
         except Exception as exc:  # a bad PDF is a tracked gap, not a fatal build error
-            warnings.append(f"{spec.source_path}: docling failed: {str(exc)[:200]}")
+            # docling's own text is of unknown length, so it is cut. Our refusal of an
+            # unfinished conversion is already bounded, and its page list is the point.
+            text = str(exc) if isinstance(exc, IncompleteConversionError) else str(exc)[:200]
+            warnings.append(f"{spec.source_path}: docling failed: {text}")
             continue
 
         img_name = _image_dir_name(spec.source_path)
