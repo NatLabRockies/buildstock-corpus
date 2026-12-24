@@ -105,6 +105,10 @@ sources:
   # version id each was served under. Status dataset_file: published with the data, no OSTI
   # number, not on the ComStock site (added 2026-12-23; see status.py).
   #
+  # No tagged build of this release contains these two sources: `-v3` predates them and no
+  # `-v4` is planned (2026-12-24). They stay here as the worked example for the next
+  # release's registry, where only the release folder in `base_url` and `browse_url` changes.
+  #
   # The collection-level documents, shared by every ComStock and ResStock release on the
   # data lake. README.md is the page the site's Data page links to; it sends readers on to
   # AGENT_GUIDE.md (how object keys are built) and KNOWN_ISSUES.md (defects per release).

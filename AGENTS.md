@@ -101,7 +101,8 @@ How to cite depends on the status:
   you read.
 - **`dataset_file`** — a file published beside the data on the OEDI data lake: a README, a
   data dictionary, the upgrade lookup, or the generated listing of a release's folders
-  (ComStock's `oedi_data_lake` and `oedi_release` sources). Cite the `publication_url` (the
+  (a source of type `oedi`; no tagged build has one yet, and the next ComStock release is to
+  be the first). Cite the `publication_url` (the
   file's address on the data lake) **and the `corpus_version`**, and say it has no OSTI
   number. The file can be replaced in place upstream; its `source_url` carries the S3
   version id of the bytes the corpus read (`?versionId=...`), so that link still returns the
