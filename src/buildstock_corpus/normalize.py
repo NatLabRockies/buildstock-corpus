@@ -18,7 +18,7 @@ class Document:
     product: str
     release: str
     source_id: str
-    source_type: str  # markdown | measures | latex | pdf
+    source_type: str  # markdown | measures | latex | pdf | oedi
     source_path: str  # repo-relative path or url-derived id (the citation anchor)
     title: str
     body: str  # cleaned markdown

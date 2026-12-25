@@ -30,7 +30,9 @@ from .extract.doc_dates import (
 from .extract.latex import load_latex_docs
 from .extract.markdown import load_markdown_docs
 from .extract.measures_index import MeasureRef, parse_index
+from .extract.oedi import load_oedi_docs
 from .extract.pdf import PdfSpec, load_pdf_docs
+from .fetch import oedi_raw_dir
 from .manifest import build_manifest, input_hashes
 from .normalize import Document
 from .overlay import apply_overlays
@@ -280,7 +282,8 @@ def _extract_documents(
 ]:
     """Extract every fetched source into Documents.
 
-    `sample` caps the documents kept per category (latex / markdown / measures / pdf) for
+    `sample` caps the documents kept per category (latex / markdown / measures / pdf /
+    oedi) for
     smoke tests. Where the cap can be pushed down into an extractor cheaply it is — latex
     stops after N pandoc runs, PDFs after N conversions — but markdown extracts fully and
     caps the resulting docs, because `published: false` pages are filtered during
@@ -305,9 +308,27 @@ def _extract_documents(
     rasters: dict[str, Path] = {}
 
     for src in reg.sources:
+        if src.id not in state["sources"]:
+            raise ValueError(
+                f"{src.id}: in the source registry but not in fetch_state.json; run "
+                f"`bsc fetch --product {product} --release {release} --source {src.id}`, "
+                f"which fetches that source and leaves the others as they are"
+            )
         src_state = state["sources"][src.id]
         clone_dir = _clone_dir(product, release, src)
         first = len(docs)  # so this source's own docs can be post-processed below
+
+        if src.type == "oedi":
+            # Data lake files: nothing cloned, so no clone dir to read images from below.
+            oedi_docs, oedi_warn = load_oedi_docs(
+                oedi_raw_dir(raw_root(product, release), src.id), src_state, product, release, src.id
+            )
+            docs += _cap(oedi_docs, sample)
+            warnings += [f"{src.id}: {w}" for w in oedi_warn]
+            for gap in src_state.get("missing") or []:
+                warnings.append(f"{src.id}: not fetched from the data lake: {gap.get('url')}")
+            _assign_provenance(docs[first:], src, src_state, state.get("clones", []))
+            continue
 
         if src.type == "latex":
             latex_rasters: dict[str, Path] = {}

@@ -287,7 +287,8 @@ def _render(product: str, release: str, manifest: dict, manifest_sha: str, facts
         "manifest they describe and validate against `schemas/` in the repo.",
         "- **The Published column links the human-readable publication.** Its label is the "
         "document's status: `osti_pdf` for a report with an OSTI number, `site_page` for a page "
-        f"or file the {product_name(product)} site serves without one. Send a reader there, not to the "
+        f"or file the {product_name(product)} site serves without one, `dataset_file` for a file "
+        "published beside the data on the OEDI data lake. Send a reader there, not to the "
         "markdown.",
         "- **Images are not in the clone.** `processed/**/*.png` is gitignored (~250 MB, "
         "regenerable), so image references resolve to absent files. Tables and figure "

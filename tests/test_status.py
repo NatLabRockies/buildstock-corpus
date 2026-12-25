@@ -12,8 +12,16 @@ import pytest
 from buildstock_corpus import status as S
 
 
-def test_vocabulary_is_exactly_three_values():
-    assert S.STATUSES == {"osti_pdf", "site_page", "missing"}
+def test_vocabulary_is_exactly_four_values():
+    assert S.STATUSES == {"osti_pdf", "site_page", "dataset_file", "missing"}
+
+
+def test_dataset_file_is_never_guessed_from_a_url():
+    """It is declared by a source in the registry; a URL outside the known kinds stays an
+    error for the owner to rule on, an OEDI URL included."""
+    url = "https://oedi-data-lake.s3.amazonaws.com/nrel-pds-building-stock/x/README.md"
+    with pytest.raises(ValueError):
+        S.status_for_url(url)
 
 
 @pytest.mark.parametrize(

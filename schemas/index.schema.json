@@ -33,7 +33,7 @@
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "https_url": { "type": "string", "pattern": "^https://[^\\s]+$" },
-    "status": { "type": "string", "enum": ["osti_pdf", "site_page", "missing"] },
+    "status": { "type": "string", "enum": ["osti_pdf", "site_page", "dataset_file", "missing"] },
     "document": {
       "type": "object",
       "additionalProperties": false,
@@ -43,9 +43,9 @@
         "source_id": { "type": "string", "minLength": 1 },
         "corpus_path": { "type": "string", "pattern": "\\.md$", "description": "Relative to processed/<product>/<release>/." },
         "source_path": { "type": "string", "minLength": 1, "description": "Upstream path or fetched-file path; the citation anchor." },
-        "source_url": { "$ref": "#/$defs/https_url", "description": "The upstream file at the commit the corpus was built from, or the OSTI URL." },
+        "source_url": { "$ref": "#/$defs/https_url", "description": "The upstream file at the commit the corpus was built from, the OSTI URL, or for a data lake file the object URL with the S3 version id that was read." },
         "publication_url": { "$ref": "#/$defs/https_url", "description": "Where a reader is sent for the human-readable form." },
-        "status": { "type": "string", "enum": ["osti_pdf", "site_page"] },
+        "status": { "type": "string", "enum": ["osti_pdf", "site_page", "dataset_file"] },
         "bytes": { "type": "integer", "minimum": 1, "description": "Size of the processed markdown file." },
         "sections": { "type": "integer", "minimum": 0, "description": "Number of headings; the headings themselves, with levels and line ranges, are in sections.json." },
         "sections_dir": { "type": ["string", "null"], "pattern": "^sections/.+[^/]$", "description": "Directory of this document's section files, relative to processed/<product>/<release>/; null only for a document with none." },

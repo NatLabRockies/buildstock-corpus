@@ -31,7 +31,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .chunk import _HEADING_RE
+from .chunk import heading_matches
 from .paths import long_path
 from .provenance import parse_header, render_header
 
@@ -45,12 +45,13 @@ def document_sections(text: str) -> list[dict]:
 
     A section runs from its heading line to the line before the next heading of any
     level (or the last line of the file), so ranges tile the file after the first heading
-    and `lines[line_start-1:line_end]` is exactly the section's text.
+    and `lines[line_start-1:line_end]` is exactly the section's text. A `#` line inside a
+    fenced code block is code, not a heading (see chunk.heading_matches).
     """
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()  # the trailing newline is not a line
-    heads = [(i + 1, m) for i, line in enumerate(lines) if (m := _HEADING_RE.match(line))]
+    heads = [(i + 1, m) for i, m in heading_matches(lines)]
     out: list[dict] = []
     for k, (ln, m) in enumerate(heads):
         end = heads[k + 1][0] - 1 if k + 1 < len(heads) else len(lines)

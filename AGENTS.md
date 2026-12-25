@@ -99,6 +99,16 @@ How to cite depends on the status:
   the `publication_url` **and the `corpus_version`**, and say the document has no OSTI
   number. It can be revised in place upstream; the corpus version is what pins the text
   you read.
+- **`dataset_file`** — a file published beside the data on the OEDI data lake: a README, a
+  data dictionary, the upgrade lookup, or the generated listing of a release's folders
+  (a source of type `oedi`; no tagged build has one yet, and the next ComStock release is to
+  be the first). Cite the `publication_url` (the
+  file's address on the data lake) **and the `corpus_version`**, and say it has no OSTI
+  number. The file can be replaced in place upstream; its `source_url` carries the S3
+  version id of the bytes the corpus read (`?versionId=...`), so that link still returns the
+  text you are quoting. The folder listing is generated, not published: its `source_url` is
+  the bucket list request it was built from, and its first lines give the date of the
+  listing.
 - **`missing`** — a measure listed in the crosswalk with no documentation. There is nothing
   to cite; say so rather than citing the nearest document.
 

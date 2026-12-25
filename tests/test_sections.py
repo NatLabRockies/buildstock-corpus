@@ -122,3 +122,19 @@ def test_section_dir_is_flat_by_source_and_collisions_are_refused():
     with pytest.raises(ValueError, match="section dir collision"):
         S.check_unique_section_dirs(["github_site/docs/a/report.md", "github_site/docs/b/report.md"])
     S.check_unique_section_dirs(["github_site/docs/a/report.md", "upgrade_measures/docs/b/report.md"])
+
+
+def test_a_hash_line_inside_a_code_block_is_code_not_a_section():
+    doc = HEADER + (
+        "# Access\n\n## Download\n\n```bash\n# list the folder\naws s3 ls\n```\n\nAfter.\n\n"
+        "~~~\n## also code\n~~~\n\n## Next\n\nText.\n"
+    )
+    heads = [(s["heading"], s["level"]) for s in S.document_sections(doc)]
+    assert heads == [("Access", 1), ("Download", 2), ("Next", 2)]
+    download = S.document_sections(doc)[1]
+    lines = doc.split("\n")
+    body = "\n".join(lines[download["line_start"] - 1 : download["line_end"]])
+    assert "# list the folder" in body and "## also code" in body and "After." in body
+    # one section file per real H2, none for the comment lines
+    assert [p.heading for p in S.plan_sections(PATH, doc)] == ["Download", "Next"]
+
