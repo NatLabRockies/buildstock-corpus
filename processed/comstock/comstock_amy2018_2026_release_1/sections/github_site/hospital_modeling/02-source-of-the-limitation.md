@@ -1,0 +1,4 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/hospital_modeling.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/hospital_modeling.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/hospital_modeling.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/hospital_modeling.md | section: Source of the Limitation | lines: 9-11 -->
+## Source of the Limitation
+This issue originates in the input data used to determine where hospitals are located and how models are sampled from those locations. The data source has gaps that result in hospitals being over-represented in some regions and absent in others.
+

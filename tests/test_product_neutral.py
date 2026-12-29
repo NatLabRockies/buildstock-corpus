@@ -29,7 +29,8 @@ def _sources(tmp_path, monkeypatch, *pairs):
 
 
 COM = ("comstock", "comstock_amy2018_2025_release_3")
-RES = ("resstock", "resstock_amy2018_2025_release_1")
+COM_2026 = ("comstock", "comstock_amy2018_2026_release_1")
+RES =("resstock", "resstock_amy2018_2025_release_1")
 
 
 def test_one_registry_needs_no_flags(tmp_path, monkeypatch):
@@ -61,13 +62,23 @@ def test_ambiguous_or_unknown_targets_exit_2_naming_the_registries(tmp_path, mon
 
 
 def test_the_checked_in_registry_set_resolves_as_expected(capsys):
-    """Since R2.1 sources/ holds one registry per product, so a bare `bsc validate` no
-    longer means ComStock: it exits 2, and --product (or --release) picks one."""
+    """Since R2.1 sources/ holds a registry for each product, so a bare `bsc validate` no
+    longer means ComStock: it exits 2. Since the 2026 Release 1 registry ComStock has two
+    releases, so `--product comstock` alone exits 2 as well and `--release` picks one.
+    ResStock still has one release, and `--product resstock` is enough."""
     with pytest.raises(typer.Exit) as exc:
         C._target(None, None)
     assert exc.value.exit_code == 2
     assert "several registries match" in capsys.readouterr().err
-    assert C._target("comstock", None) == COM
+
+    with pytest.raises(typer.Exit) as exc:
+        C._target("comstock", None)
+    assert exc.value.exit_code == 2
+    err = capsys.readouterr().err
+    assert "several registries match" in err and COM[1] in err and COM_2026[1] in err
+
+    assert C._target("comstock", COM[1]) == COM
+    assert C._target(None, COM_2026[1]) == COM_2026
     assert C._target("resstock", None) == RES
 
 

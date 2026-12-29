@@ -1,0 +1,8 @@
+<!-- comstock comstock_amy2018_2026_release_1 | technical_reference | documentation/reference_doc/0_3_acronyms.tex | status: site_page | source_url: https://github.com/NatLabRockies/ComStock/blob/59c1110c58b007070b94cc27e17b805eca817c47/documentation/reference_doc/0_3_acronyms.tex | publication_url: https://natlabrockies.github.io/ComStock.github.io/assets/files/comstock_reference_documentation_2026_1.pdf | corpus_version: comstock_amy2018_2026_release_1-v1 -->
+# List of Acronyms
+
+<div class="acronym">
+
+air conditioner or air conditioning air-cooled chiller air handling unit air-source heat pump building automation system Commercial Buildings Energy Consumption Survey chilled water coefficient of performance condenser water climate zone demand control ventilation U.S. Department of Energy direct expansion U.S. Energy Information Administration energy input ratio equipment power density energy recovery ventilator energy use intensity ground-source heat pump Homeland Security Infrastructure Program heating, ventilating, and air conditioning hot water insulation entirely above deck independent system operator lighting power density lighting subcommittee model National Energy Modeling System National Laboratory of the Rockies Petroleum Administration for Defense District parallel fan-powered Pennsylvania-New Jersey-Maryland Interconnection part load ratio packaged single-zone air conditioner packaged single-zone heat pump packaged terminal air conditioner packaged terminal heat pump packaged variable air volume plug and process loads Public Use Microdata Area solar heat gain coefficient service water heating variable air volume water-cooled chiller water-source heat pump
+
+</div>

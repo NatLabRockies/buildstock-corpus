@@ -1,0 +1,8 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/new_sampling_method.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/new_sampling_method.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/new_sampling_method.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/new_sampling_method.md | section: What Is the New Sampling? | lines: 14-20 -->
+## What Is the New Sampling?
+In ComStock’s new sampling methodology, a single energy model may be used to represent similar buildings across distinct but comparable geographies (e.g., census tracts). For example, an office building in one census tract with similar characteristics to an office building in another can be modeled using a single building energy model. A model will be reused across census tracts, with different weights, when they align with key sampled traits, namely building type, floor area, HVAC system type and location. Like the previous sampling method, weights are calculated and assigned to each model to scale the model to the actual building floor area it represents (across multiple actual buildings). In the new sampling method, weights for each instance of the model are based on the floor area of the actual building the model instance represents.
+
+This approach maintains accuracy while reducing the computational burden of generating unique energy models when a single model can accurately represent multiple buildings across geographies.
+
+![](../../../assets/images/new_sampling_diagram.png)
+

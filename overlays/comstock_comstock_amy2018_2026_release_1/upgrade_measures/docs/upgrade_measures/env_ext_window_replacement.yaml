@@ -25,7 +25,7 @@ product: comstock
 release: "comstock_amy2018_2026_release_1"
 source_id: upgrade_measures
 source_path: docs/upgrade_measures/env_ext_window_replacement.md
-source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/2036a73dc9b7a5dccb8b62fe835cdcbc777175fa/docs/upgrade_measures/env_ext_window_replacement.md
+source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/upgrade_measures/env_ext_window_replacement.md
 publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/upgrade_measures/env_ext_window_replacement.html
 
 tables:

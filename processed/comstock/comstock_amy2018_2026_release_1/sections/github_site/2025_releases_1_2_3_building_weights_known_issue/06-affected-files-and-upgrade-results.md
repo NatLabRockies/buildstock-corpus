@@ -1,0 +1,10 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/2025_releases_1_2_3_building_weights_known_issue.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/2025_releases_1_2_3_building_weights_known_issue.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/2025_releases_1_2_3_building_weights_known_issue.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/2025_releases_1_2_3_building_weights_known_issue.md | section: Affected Files and Upgrade Results | lines: 72-80 -->
+## Affected Files and Upgrade Results
+The issue affects the files on the Open Energy Data Initiative (OEDI) data lake that apply building weights, for the baseline and for every upgrade. This includes the metadata and annual results files, both the full files and the aggregate files by state, county, and PUMA.
+
+In these files, the weight field and any weighted totals (building counts, floor area, energy consumption, utility bills, and emissions) are overstated in the affected states. EUIs, per-square-foot results, and the energy results of each individual building model are not affected.
+
+For upgrade measures, total (weighted) energy and bill savings in the affected states are overstated by about the same amount as the baseline totals. Percent savings and savings per square foot are much less affected. Upgrade bill savings will also change slightly in future releases, because upgrades and their baselines will both be billed under the building’s own state’s rates.
+
+The Data Viewer is also affected. In the affected states, it shows overstated energy consumption, floor area, and building counts for both annual and timeseries results, by about the amounts in Table 2. The shape of the load profiles, and results for the 24 unaffected states, are not affected. Results shown per square foot or per building are much less affected than totals.
+

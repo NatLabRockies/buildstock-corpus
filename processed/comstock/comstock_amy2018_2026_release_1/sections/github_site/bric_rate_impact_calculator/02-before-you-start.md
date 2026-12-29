@@ -1,0 +1,6 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/how_to_guides/bric_rate_impact_calculator.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/how_to_guides/bric_rate_impact_calculator.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/how_to_guides/bric_rate_impact_calculator.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/how_to_guides/bric_rate_impact_calculator.md | section: Before you start | lines: 19-23 -->
+## Before you start
+
+1.	**[Download the app](docs/for_developers/bric_installation.md#download).** Stand-alone zip files are available for Windows, macOS, and Linux. Unzip the file and double-click the app; no installation is needed. Step-by-step instructions, including how to run the app from source, are in [Install the BuildStock Rate Impact Calculator](docs/for_developers/bric_installation.md).
+2.	**Get a free OpenEI API key** by registering at <https://openei.org/services/api/signup/>. The key is needed to look up utility rates. Paste it into **Setup → OpenEI API Key** in the app's sidebar.
+

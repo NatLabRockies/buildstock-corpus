@@ -1,21 +1,28 @@
 # buildstock-corpus
 
 > The AI-ready BuildStock corpus: the documentation of ComStock and of ResStock (technical
-> reference, site pages, upgrade-measure reports) extracted to clean, release-tagged
+> reference, site pages, upgrade-measure reports, and for ComStock the files published
+> beside the data on the OEDI data lake) extracted to clean, release-tagged
 > markdown, with a provenance manifest, a human-readable map, and a machine index. One
 > dataset release per folder, under `processed/<product>/<release>/`. Two products:
-> ComStock 2025 release 3 (`comstock_amy2018_2025_release_3`): 118 documents, 65 measures.
+> ComStock 2026 release 1 (`comstock_amy2018_2026_release_1`): 137 documents, 69 measures.
 > ResStock 2025 release 1 (`resstock_amy2018_2025_release_1`): 62 documents, 32 measures.
 
 Every file is served raw by GitHub, unauthenticated. The links below use `main`, the newest
 build. To pin a citation, replace `main` with a release tag of the form
 `<release id>-v<N>`; tags never move, and each product has its own. Current:
 
-- ComStock: `comstock_amy2018_2025_release_3-v3`
+- ComStock: `comstock_amy2018_2026_release_1-v1`
 - ResStock: `resstock_amy2018_2025_release_1-v1`
 
-A product's files exist only at its own tags and on `main`: the ComStock tag does not
-contain the ResStock folder. Do not mix facts across products or releases.
+ComStock's earlier release, 2025 release 3 (`comstock_amy2018_2025_release_3`, 118
+documents, 65 measures), stays in its own folder, frozen at
+`comstock_amy2018_2025_release_3-v3`. Read it only for a question about that release;
+upgrade ids are numbered again in each release.
+
+Read a release folder at its own tag: a tag is the record of that one folder, and a tag
+older than a folder does not contain it (the 2025 ComStock tags have no ResStock folder).
+Do not mix facts across products or releases.
 
 ## Start here
 
@@ -29,9 +36,9 @@ search it, and do not expect a page viewer to display it.
 
 ## ComStock (commercial buildings)
 
-- [CORPUS_MAP.md](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/processed/comstock/comstock_amy2018_2025_release_3/CORPUS_MAP.md): fetch this first; a readable map of every document with its title, path and top-level sections, the measure → upgrade-id → document table, and the known gaps (~71 KB)
-- [index.json](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/processed/comstock/comstock_amy2018_2025_release_3/index.json): the same contents as data, for a program: every document and measure with its path, status, links, size and section files (one line of JSON; ~155 KB raw, ~20 KB gzip-compressed over the wire)
-- [sections.json](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/processed/comstock/comstock_amy2018_2025_release_3/sections.json): every heading, H3 and below included, with its line range in the document (only when you need to land on a heading below H2; a range is the heading's own text down to the next heading of any level, not its sub-headings)
+- [CORPUS_MAP.md](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/processed/comstock/comstock_amy2018_2026_release_1/CORPUS_MAP.md): fetch this first; a readable map of every document with its title, path and top-level sections, the measure → upgrade-id → document table, and the known gaps (~80 KB)
+- [index.json](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/processed/comstock/comstock_amy2018_2026_release_1/index.json): the same contents as data, for a program: every document and measure with its path, status, links, size and section files (one line of JSON; ~180 KB raw, ~24 KB gzip-compressed over the wire)
+- [sections.json](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/processed/comstock/comstock_amy2018_2026_release_1/sections.json): every heading, H3 and below included, with its line range in the document (only when you need to land on a heading below H2; a range is the heading's own text down to the next heading of any level, not its sub-headings)
 
 ## ResStock (housing)
 
@@ -43,7 +50,7 @@ search it, and do not expect a page viewer to display it.
 
 - Pattern: `https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/<ref>/processed/<product>/<release>/<corpus_path>`, where `corpus_path` is the path the map gives for the document (the same value as `corpus_path` in index.json)
 - Line 1 of every document is a provenance header: product, release, upstream path, publication status, source and publication URLs, corpus version. It alone is enough to cite the file.
-- Check `bytes` in index.json before fetching a whole document: 41 of ComStock's 118 documents and 14 of ResStock's 62 are over 100 KB. Every H2 is also its own file, named in the document's index.json row (`sections_dir` + `section_files`): fetch `<sections_dir>/<name>` instead of the document. Most section files are a few KB; a few are large (ComStock's Appendix A is one 450 KB section; in ResStock the Geometry and Envelope sections of guide chapter 3a are about 60 KB each, because each holds many housing characteristics under one H2). For a table inside a large section, take the line range of the innermost heading above the table from sections.json (the sub-heading the table sits under, not the heading above that, whose range stops at its first sub-heading).
+- Check `bytes` in index.json before fetching a whole document: 42 of ComStock's 137 documents and 14 of ResStock's 62 are over 100 KB. Every H2 is also its own file, named in the document's index.json row (`sections_dir` + `section_files`): fetch `<sections_dir>/<name>` instead of the document. Most section files are a few KB; a few are large (ComStock's Appendix A is one 424 KB section; in ResStock the Geometry and Envelope sections of guide chapter 3a are about 60 KB each, because each holds many housing characteristics under one H2). For a table inside a large section, take the line range of the innermost heading above the table from sections.json (the sub-heading the table sits under, not the heading above that, whose range stops at its first sub-heading).
 
 ## Optional
 

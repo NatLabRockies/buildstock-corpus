@@ -1,0 +1,148 @@
+# Source registry for ComStock dataset release comstock_amy2018_2026_release_1.
+#
+# The release id follows the OEDI data lake convention,
+# <dataset type>_<weather data>_<year of publication>_release_<release number>, so a
+# corpus artifact names the same release the published data does.
+#
+# Upstream refs do not use that convention and are pinned verbatim below: the ComStock
+# code repo tags this release with a dash (2026-1), and the crosswalk CSV filename uses
+# its own form again. The github.io site is read at `main`, as it was for 2025 release 3
+# (owner decision 2026-10-15): the site repo has no 2026_1 branch (checked 2026-12-29), and
+# this release's reference documentation PDF and crosswalk CSV are on main. The commit
+# actually fetched is recorded in fetch_state.json and in every artifact's source_url, so
+# the pin is exact per build even though the ref moves.
+product: comstock
+release: "comstock_amy2018_2026_release_1"
+
+# Publication status (see src/buildstock_corpus/status.py): osti_pdf for reports with an
+# OSTI number, site_page for anything the ComStock site publishes without one, whether as a
+# rendered page or a PDF file, dataset_file for a file published beside the data on the OEDI
+# data lake. latex/markdown/oedi sources declare one status for all their documents here;
+# the measures source derives it per document from the index page's links.
+
+sources:
+  # ComStock technical reference — LaTeX source, converted with pandoc. Published as a PDF
+  # on the ComStock site, without an OSTI number (owner decision 2026-10-06).
+  - id: technical_reference
+    type: latex
+    repo: https://github.com/NatLabRockies/ComStock.git
+    git_ref: "2026-1"
+    sparse: ["documentation"]
+    root_hint: documentation        # LaTeX project root within the repo
+    doc_glob: "documentation/**/*.tex"
+    latex_main: "documentation/reference_doc/main.tex"  # \include list drives chapter conversion
+    status: site_page
+    # The human-readable form of all 19 chapters: the release's reference-documentation PDF,
+    # listed in the References table of the ComStock site's Resources page.
+    publication_url: https://natlabrockies.github.io/ComStock.github.io/assets/files/comstock_reference_documentation_2026_1.pdf
+
+  # Public how-to / methodology site — Jekyll markdown, read directly.
+  # Upgrade-measure pages are excluded here and handled by the measures source.
+  - id: github_site
+    type: markdown
+    repo: https://github.com/NatLabRockies/ComStock.github.io.git
+    git_ref: "main"
+    status: site_page
+    # Live site that renders these pages: docs/a/b.md is served at <site_url>/docs/a/b.html.
+    site_url: https://natlabrockies.github.io/ComStock.github.io
+    # assets/images is checked out for the figures the docs pages reference
+    # (../assets/images/...), not for doc_glob — it holds no markdown.
+    sparse: ["docs", "assets/images"]
+    doc_glob: "docs/**/*.md"
+    exclude_globs:
+      - "docs/upgrade_measures/**"
+
+  # Upgrade measures — mixed internal markdown pages + external PDFs, plus the
+  # crosswalk CSV that maps each measure to its initial dataset release.
+  - id: upgrade_measures
+    type: measures
+    repo: https://github.com/NatLabRockies/ComStock.github.io.git
+    git_ref: "main"
+    sparse: ["docs/upgrade_measures", "assets/files"]
+    # Same live site: measure pages render at <site_url>/docs/upgrade_measures/<page>.html and
+    # the site-served measure PDFs are at <site_url>/assets/files/<file>.pdf.
+    site_url: https://natlabrockies.github.io/ComStock.github.io
+    index_page: "docs/upgrade_measures/upgrade_measures.md"
+    internal_dir: "docs/upgrade_measures"
+    # Output-side directory renames. Source paths above are untouched: these only change
+    # where artifacts land under processed/.
+    #
+    # Measure documents the ComStock site serves itself, without an OSTI number, are one
+    # class (status site_page) whether the site renders them as pages or links a PDF file
+    # committed in the repo. Both land in unpublished_docs/, side by side: "unpublished"
+    # here means "no OSTI publication yet", not "absent from the site". When one gains an
+    # OSTI publication it is fetched from there instead and lands in measure_pdfs/.
+    output_remap:
+      "docs/upgrade_measures": "unpublished_docs/upgrade_measures"
+      "assets/files": "unpublished_docs/upgrade_measures"
+    # 69 measures, all in this release: the 65 of 2025 release 3 plus hvac_0032, hvac_0033,
+    # hvac_0034 and ref_0001. The data lake publishes the same file (identical bytes on
+    # 2026-12-29) as measure_name_crosswalk.csv in this release's folder.
+    crosswalk_csv: "assets/files/measure_name_crosswalk_2026_1.csv"
+    # docling's table-structure mode for the measure PDFs: accurate, as ResStock uses (owner
+    # decision 2026-11-10). This is the first ComStock release built with it; every tag of
+    # 2025 release 3 (-v1 to -v3) was built with fast. The mode is part of the
+    # conversion-cache fingerprint, so a conversion made in fast mode is not reused. The
+    # `replaces:` and `checked:` entries in this release's overlay folder pin the grids
+    # accurate mode emits (derived again 2026-12-24).
+    pdf_table_mode: accurate
+    # One OSTI report the index page links under two hosts. Every link to it -- the file's
+    # header and manifest row, and the crosswalk rows of all four measures it documents
+    # (dr_0005, dr_0006, pkg_0007, pkg_0009) -- is recorded under the canonical spelling
+    # (owner decision 2026-10-07).
+    canonical_urls:
+      "https://www.nlr.gov/docs/fy26osti/92504.pdf": "https://docs.nlr.gov/docs/fy26osti/92504.pdf"
+    # PDFs the index page links outside the measures table that are not measure
+    # documentation: the slide decks of the release webinars for 2023 release 1 through
+    # 2024 release 2. Not corpus documents (owner decision 2026-10-07). The dispatch-schedule
+    # report (89343) is linked the same way but is methodology the demand-flexibility
+    # measures rely on, so it stays.
+    exclude_urls:
+      - https://www.nlr.gov/docs/fy23osti/85853.pdf
+      - https://www.nlr.gov/docs/fy24osti/87746.pdf
+      - https://www.nlr.gov/docs/fy24osti/89653.pdf
+      - https://www.nlr.gov/docs/fy25osti/92766.pdf
+
+  # The OEDI data lake, where the dataset itself is published: a public S3 bucket. These two
+  # sources hold what the bucket says about the data, so "what does this column mean, in what
+  # unit" and "where is the file for this state" have an answer a reader can cite. Nothing is
+  # cloned; `bsc fetch --source <id>` downloads the files named here and records the S3
+  # version id each was served under. Status dataset_file: published with the data, no OSTI
+  # number, not on the ComStock site (added 2026-12-23; see status.py).
+  #
+  # This is the first ComStock release whose builds contain these two sources: the 2025
+  # release 3 registry names them too, but no tag of that release was built with them.
+  #
+  # The collection-level documents, shared by every ComStock and ResStock release on the
+  # data lake. README.md is the page the site's Data page links to; it sends readers on to
+  # AGENT_GUIDE.md (how object keys are built) and KNOWN_ISSUES.md (defects per release).
+  - id: oedi_data_lake
+    type: oedi
+    status: dataset_file
+    base_url: https://oedi-data-lake.s3.amazonaws.com/nrel-pds-building-stock/end-use-load-profiles-for-us-building-stock/
+    files:
+      - README.md
+      - AGENT_GUIDE.md
+      - KNOWN_ISSUES.md
+
+  # This release's own folder, 2026/comstock_amy2018_release_1: its README, the two
+  # dictionaries (every column with its type, unit and description; every enumeration with
+  # its meaning), the upgrade id -> name lookup, and a listing of the folder tree with one
+  # real example path per kind of file, walked from the bucket at fetch time.
+  #
+  # The folder holds four more files that are left out (listed 2026-12-29). README.pdf is
+  # the README again. measure_name_crosswalk.csv is the file upgrade_measures already reads
+  # from the site. citation.txt and manifest.json are not read: the source type takes .md,
+  # .tsv and .json, and manifest.json has not been tried.
+  - id: oedi_release
+    type: oedi
+    status: dataset_file
+    base_url: https://oedi-data-lake.s3.amazonaws.com/nrel-pds-building-stock/end-use-load-profiles-for-us-building-stock/2026/comstock_amy2018_release_1/
+    files:
+      - README.md
+      - data_dictionary.tsv
+      - enumeration_dictionary.tsv
+      - upgrades_lookup.json
+    folder_listing: folder_structure.json
+    # The data lake's folder viewer for this release: the same link the site's Data page gives.
+    browse_url: https://data.openei.org/s3_viewer?bucket=oedi-data-lake&prefix=nrel-pds-building-stock%2Fend-use-load-profiles-for-us-building-stock%2F2026%2Fcomstock_amy2018_release_1%2F

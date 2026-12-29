@@ -1,0 +1,4 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/humidification_electricity_known_issue.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/humidification_electricity_known_issue.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/humidification_electricity_known_issue.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/humidification_electricity_known_issue.md | section: Summary of Issue | lines: 6-8 -->
+## Summary of Issue
+In ComStock, humidification electricity is included in electricity totals but has no end-use column. For buildings with humidification, the electricity end uses sum to less than the building’s total electricity.
+

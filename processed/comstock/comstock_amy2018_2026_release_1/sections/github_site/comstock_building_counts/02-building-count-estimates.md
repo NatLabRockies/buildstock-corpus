@@ -1,0 +1,12 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/comstock_building_counts.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/comstock_building_counts.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/comstock_building_counts.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/comstock_building_counts.md | section: Building Count Estimates | lines: 13-23 -->
+## Building Count Estimates
+Although providing building count estimates is not the primary focus of ComStock, ComStock results can be used for this purpose. The following sections describe our recommended methodology as well as our assessment of the results.
+
+### Recommended Methodology
+The recommended methodology is to sum the “weight” column (often referred to as “ComStock weight”) in the published metadata and annual results tables on the Open Energy Data Initiative (OEDI) data lake.
+
+### Accuracy of Building Count Estimates
+Providing building count estimates is not the primary focus of ComStock. Whenever possible, results should be presented as totals or normalized to floor area. When this is not possible, a reasonable statement is that the ComStock team believes the “true building count” lies somewhere between 50% and 200% of the ComStock estimates calculated by summing the weights on a national basis for most building types. In addition, building count estimates depend on how a “building” is defined; even a highly accurate estimate may differ from another source if the sources use different accounting scopes or counting conventions. For example, one source might count an entire strip mall as a single building, while another counts each unit within it separately. Whether the accuracy of ComStock’s estimates are suitable for a use case is a judgment call that users must make themselves.
+
+Narrowing down to specific building types, geographies, or other filters increases the uncertainty in the estimates used for comparison and the ComStock estimates. Users who have more localized data are encouraged to perform their own comparisons where possible, taking careful consideration of building type classification and its possible impact on the results.
+

@@ -4,8 +4,9 @@ The documentation of **ResStock** (the U.S. housing stock) and **ComStock** (the
 commercial building stock), the two BuildStock models of the National Laboratory of the
 Rockies (NLR, formerly NREL), as clean Markdown that AI agents and LLMs can read and cite.
 It holds each product's technical reference documentation, its site pages and its upgrade
-measure reports, one dataset release per folder, each file with a provenance header on
-line 1.
+measure reports, and for ComStock the files published beside the data on the OEDI data lake
+(the release README, the data dictionary, the upgrade lookup), one dataset release per
+folder, each file with a provenance header on line 1.
 
 Use it to answer questions such as:
 
@@ -22,8 +23,12 @@ Two products are in the corpus, each in its own folder with its own tag:
 
 | Product | Dataset release | Folder | Documents | Measures | Current tag |
 |---|---|---|---|---|---|
-| ComStock (commercial buildings) | 2025 release 3 | `processed/comstock/comstock_amy2018_2025_release_3/` | 118 | 65 (61 documented) | `comstock_amy2018_2025_release_3-v3` |
+| ComStock (commercial buildings) | 2026 release 1 | `processed/comstock/comstock_amy2018_2026_release_1/` | 137 | 69 (61 documented) | `comstock_amy2018_2026_release_1-v1` |
 | ResStock (housing) | 2025 release 1 | `processed/resstock/resstock_amy2018_2025_release_1/` | 62 | 32 (all documented) | `resstock_amy2018_2025_release_1-v1` |
+
+ComStock's earlier release, 2025 release 3, stays in
+`processed/comstock/comstock_amy2018_2025_release_3/` (118 documents, 65 measures), frozen
+at its last tag, `comstock_amy2018_2025_release_3-v3`.
 
 ## The pipeline
 
@@ -50,11 +55,11 @@ Releases are named for the OEDI data lake convention,
 artifact names the same release the published data does. Upstream git tags and branches do
 not follow it (`2025-3`, `2025_3`) and are pinned separately in the source registry.
 
-Every command names the product and its release; with two products registered, `bsc` does
-not guess.
+Every command names the product and its release; with two products registered, and two
+releases of ComStock, `bsc` does not guess.
 
 ```bash
-P=comstock; REL=comstock_amy2018_2025_release_3     # or: P=resstock; REL=resstock_amy2018_2025_release_1
+P=comstock; REL=comstock_amy2018_2026_release_1     # or: P=resstock; REL=resstock_amy2018_2025_release_1
 
 uv run bsc fetch     --product $P --release $REL   # download + hash raw sources -> raw/ (moves an existing clone to its ref; a branch ref lands on its tip)
 uv run bsc build     --product $P --release $REL   # extract -> normalize -> chunks + manifest + map -> processed/
@@ -92,8 +97,9 @@ Which consumer you are decides what you need:
   a clean-room agent) reads the same files over HTTPS: `CORPUS_MAP.md` first, then one
   document. See [Reading without a clone](#reading-without-a-clone). No index, no API key.
 - **A consumer that wants semantic retrieval** needs the vector store: `bsc index` then
-  `bsc query`. Budget for it — embedding ComStock's 8,022 chunks takes on the order of an
-  hour on a laptop CPU (ResStock's 4,183 took six minutes on a workstation), and `index/`
+  `bsc query`. Budget for it — embedding ComStock's chunks takes on the order of an hour on
+  a laptop CPU (measured on the 8,022 chunks of 2025 release 3; 2026 release 1 has 8,966;
+  ResStock's 4,183 took six minutes on a workstation), and `index/`
   is gitignored, so every clone builds its own, one store per product. Retrieval finds a
   table best when the question uses the document's own terms ("stock saturation",
   "applicability"); the map and `index.json` are the surer route to a known table.
@@ -123,21 +129,23 @@ https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/<ref>/processe
 ```
 
 **Pin `<ref>` to the product's release tag**, `<release id>-v<N>` (currently
-`comstock_amy2018_2025_release_3-v3` and `resstock_amy2018_2025_release_1-v1`; a product's
+`comstock_amy2018_2026_release_1-v1` and `resstock_amy2018_2025_release_1-v1`; a product's
 newest is its topmost entry in `CHANGELOG.md`). A tag never moves, so a citation made
-against it resolves to the same bytes next year. A product's folder exists only at its own
-tags and on `main`: the ComStock tag has no ResStock folder. `main` is rewritten on every rebuild; use it only when
+against it resolves to the same bytes next year. Read a release folder at its own tag: a
+tag is the record of that one folder. Its tree also holds the other folders as `main` had
+them when it was cut, and a tag older than a folder does not have it (the 2025 ComStock tags
+have no ResStock folder). `main` is rewritten on every rebuild; use it only when
 you want the newest build and accept that paths and content drift. Every file's line-1
 `corpus_version` names the tag (or, for an untagged build, the commit) it came from.
 
-Start with the product's **`CORPUS_MAP.md`** (ComStock's is ~71 KB, ResStock's ~39 KB): plain
+Start with the product's **`CORPUS_MAP.md`** (ComStock's is ~80 KB, ResStock's ~39 KB): plain
 markdown any tool can display, listing every document with its title, path and top-level
 sections, the measure → upgrade-id → document table and the known gaps. It names the document
 to open. When a document is large, or you want one section and not the whole file, the recipe
 is two more fetches. `index.json` is one line of JSON, written for a program: parse it or
 search it for the document's path, because some page viewers cannot display it.
 
-1. **`index.json`** of the product (ComStock's is ~155 KB raw, ~20 KB gzip-compressed over
+1. **`index.json`** of the product (ComStock's is ~180 KB raw, ~24 KB gzip-compressed over
    the wire; ResStock's ~85 KB and ~11 KB). Every document
    with its `title`, `corpus_path`, `status`, `source_url`, `publication_url`, `bytes`, and
    its section files: `sections_dir` plus `section_files`, one `<NN>-<slug>.md` per H2 (and
@@ -152,7 +160,7 @@ search it for the document's path, because some page viewers cannot display it.
    cite. Quote `source_id/source_path` and the `corpus_version`, and send a reader to the
    `publication_url`, not to the markdown.
 
-**`sections.json`** (ComStock's ~365 KB raw, ~43 KB over the wire; ResStock's ~275 KB and
+**`sections.json`** (ComStock's ~430 KB raw, ~55 KB over the wire; ResStock's ~275 KB and
 ~33 KB) adds every heading's level and `line_start`/`line_end`, including H3 and below;
 fetch it only when you need those, for example to cite one table inside a large section.
 A range there is the heading's own text, from the heading line to the line before the next
@@ -161,8 +169,8 @@ of the innermost heading above it (in ResStock's chapter 3a, the "Options" H5 un
 "Geometry Stories", lines 1019-1061, not the H4 itself, which is lines 1003-1004). A whole
 H2's range is the `lines` field on line 1 of its section file.
 
-**Mind the size.** In ComStock, 41 of the 118 documents are over 100 KB and four are over
-200 KB; the largest, the reference documentation's Appendix A, is 450 KB. In ResStock, 14
+**Mind the size.** In ComStock, 42 of the 137 documents are over 100 KB and five are over
+200 KB; the largest, the reference documentation's Appendix A, is 424 KB. In ResStock, 14
 of the 62 are over 100 KB and two over 200 KB; the largest is the report 95032 at 291 KB.
 Check `bytes` in the index before fetching a whole document; fetch the section file
 instead, or use the line range from `sections.json`. Most section files are a few KB (the

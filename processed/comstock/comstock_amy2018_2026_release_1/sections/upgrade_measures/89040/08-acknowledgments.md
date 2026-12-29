@@ -1,0 +1,5 @@
+<!-- comstock comstock_amy2018_2026_release_1 | upgrade_measures | measure_pdfs/89040.pdf | status: osti_pdf | source_url: https://www.nlr.gov/docs/fy24osti/89040.pdf | publication_url: https://www.nlr.gov/docs/fy24osti/89040.pdf | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: upgrade_measures/measure_pdfs/89040.md | section: Acknowledgments | lines: 125-128 -->
+## Acknowledgments
+
+The authors would like to acknowledge the valuable guidance and input provided by Eric Bonnema, Michael Deru, Shanti Pless, Jeff Munk, and Marcus Bianchi at the National Renewable Energy Laboratory.
+

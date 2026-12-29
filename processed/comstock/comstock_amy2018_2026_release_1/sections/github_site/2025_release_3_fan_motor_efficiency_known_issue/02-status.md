@@ -1,0 +1,4 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md | section: Status | lines: 9-11 -->
+## Status
+Impacts buildings in ComStock 2025 Release 3 whose HVAC systems follow the DOE Reference Pre-1980 or DOE Reference 1980–2004 templates, primarily those served by packaged single-zone systems. This issue will be fixed in the next ComStock dataset release.
+

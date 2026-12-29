@@ -6,8 +6,14 @@ manifest. Each product has its own folder, release id and release tag:
 
 | Product | Covers | Folder under `processed/` | Current tag |
 |---|---|---|---|
-| ComStock | commercial buildings | `comstock/comstock_amy2018_2025_release_3/` (118 documents, 65 measures) | `comstock_amy2018_2025_release_3-v3` |
+| ComStock | commercial buildings | `comstock/comstock_amy2018_2026_release_1/` (137 documents, 69 measures) | `comstock_amy2018_2026_release_1-v1` |
 | ResStock | housing | `resstock/resstock_amy2018_2025_release_1/` (62 documents, 32 measures) | `resstock_amy2018_2025_release_1-v1` |
+
+ComStock's earlier release, 2025 release 3, is still here and is frozen at its last tag:
+`comstock/comstock_amy2018_2025_release_3/` (118 documents, 65 measures), tag
+`comstock_amy2018_2025_release_3-v3`. Read it only for a question about that release. The
+two ComStock releases do not share upgrade ids: a measure's `upgrade_id` is numbered again in
+each release.
 
 ## Start here
 
@@ -15,7 +21,7 @@ manifest. Each product has its own folder, release id and release tag:
 without one:
 
 - **With a clone**, it is `processed/<product>/<release>/CORPUS_MAP.md`:
-  [ComStock's map](processed/comstock/comstock_amy2018_2025_release_3/CORPUS_MAP.md) or
+  [ComStock's map](processed/comstock/comstock_amy2018_2026_release_1/CORPUS_MAP.md) or
   [ResStock's map](processed/resstock/resstock_amy2018_2025_release_1/CORPUS_MAP.md).
 - **Fetching URLs without a clone**, fetch the same file at the product's release tag; see
   "Reading without a clone" below. `index.json` is the same contents as data, for a program
@@ -23,7 +29,7 @@ without one:
 
 The map lists every document with its title, path, sections and last-updated date, plus a
 measure → upgrade-id → document routing table and the corpus's known gaps. One read there
-tells you which file to open; without it you are grepping 118 files (ComStock) or 62
+tells you which file to open; without it you are grepping 137 files (ComStock) or 62
 (ResStock) blind.
 
 ## Reading without a clone
@@ -36,14 +42,16 @@ https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/<ref>/processe
 
 - **Pin `<ref>` to the product's release tag** (`<release id>-v<N>`), from the table
   above; a product's newest tag is its topmost entry in `CHANGELOG.md` and its "Current"
-  line in `llms.txt`. A product's folder exists only at its own tags and on `main`: the
-  ComStock tag has no ResStock folder. `main` moves on every rebuild.
+  line in `llms.txt`. Read a release folder at its own tag: a tag is the record of that one
+  folder. A tag's tree also holds the other folders as `main` had them when it was cut, and
+  a tag older than a folder does not have it (the 2025 ComStock tags have no ResStock
+  folder). `main` moves on every rebuild.
 - **Fetch `CORPUS_MAP.md` first**, at `processed/<product>/<release>/CORPUS_MAP.md`
-  (ComStock's is ~71 KB, ResStock's ~39 KB): plain markdown any tool can read, with every
+  (ComStock's is ~80 KB, ResStock's ~39 KB): plain markdown any tool can read, with every
   document's title, path and top-level sections, the measure → upgrade-id → document table
   and the known gaps. It names the document to open; its paths are relative to the map.
 - **Use `index.json` for sizes and section files**, at
-  `processed/<product>/<release>/index.json` (ComStock's is ~155 KB raw, ~20 KB
+  `processed/<product>/<release>/index.json` (ComStock's is ~180 KB raw, ~24 KB
   gzip-compressed over the wire; ResStock's ~85 KB and ~11 KB). It is one line of JSON:
   parse it, or search it for the document's `corpus_path`; do not expect a page viewer to
   show it. Every
@@ -52,7 +60,7 @@ https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/<ref>/processe
   the slug being the heading). Then fetch the one section you need,
   `<sections_dir>/<name>`, usually a few KB, with its own citable line-1 header that also
   names the parent `corpus_path` and `lines`; or the whole document. `sections.json` (ComStock's
-  ~365 KB raw, ~43 KB over the wire; ResStock's ~275 KB and ~33 KB) adds every heading's
+  ~430 KB raw, ~55 KB over the wire; ResStock's ~275 KB and ~33 KB) adds every heading's
   level and line range, H3 and below included; fetch it when the section file is large and
   you need one table's lines (in ResStock's guide chapter 3a, the Geometry and Envelope
   sections are about 60 KB each and hold many housing characteristics, one H4 apiece).
@@ -63,8 +71,8 @@ https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/<ref>/processe
   1003-1004 of chapter 3a; its saturation table sits under that characteristic's "Options"
   (H5), lines 1019-1061, and that is the range to cite. A whole H2's range is on line 1 of
   its section file (`lines:`), not in `sections.json`.
-- **Check `bytes` before fetching a whole document.** 41 of ComStock's documents and 14 of
-  ResStock's are over 100 KB; ComStock's Appendix A is 450 KB and ResStock's largest, the
+- **Check `bytes` before fetching a whole document.** 42 of ComStock's documents and 14 of
+  ResStock's are over 100 KB; ComStock's Appendix A is 424 KB and ResStock's largest, the
   report 95032, is 291 KB. Fetch the section file instead, or read a line range.
 - Both JSON files validate against `schemas/` in this repo.
 
@@ -101,8 +109,8 @@ How to cite depends on the status:
   you read.
 - **`dataset_file`** — a file published beside the data on the OEDI data lake: a README, a
   data dictionary, the upgrade lookup, or the generated listing of a release's folders
-  (a source of type `oedi`; no tagged build has one yet, and the next ComStock release is to
-  be the first). Cite the `publication_url` (the
+  (a source of type `oedi`; ComStock 2026 release 1 is the first build with them, in its
+  `oedi_data_lake/` and `oedi_release/` folders). Cite the `publication_url` (the
   file's address on the data lake) **and the `corpus_version`**, and say it has no OSTI
   number. The file can be replaced in place upstream; its `source_url` carries the S3
   version id of the bytes the corpus read (`?versionId=...`), so that link still returns the
@@ -131,8 +139,8 @@ If you changed something and need to regenerate, name the product and its releas
 products registered, `bsc` no longer guesses):
 
 ```bash
-uv run bsc map      --product comstock --release comstock_amy2018_2025_release_3   # seconds, needs no raw/
-uv run bsc validate --product comstock --release comstock_amy2018_2025_release_3   # provenance invariants
+uv run bsc map      --product comstock --release comstock_amy2018_2026_release_1   # seconds, needs no raw/
+uv run bsc validate --product comstock --release comstock_amy2018_2026_release_1   # provenance invariants
 uv run bsc map      --product resstock --release resstock_amy2018_2025_release_1
 uv run bsc validate --product resstock --release resstock_amy2018_2025_release_1
 ```
