@@ -1,0 +1,4 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/school_setpoint_schedules_known_issue.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/school_setpoint_schedules_known_issue.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/school_setpoint_schedules_known_issue.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/school_setpoint_schedules_known_issue.md | section: Summary of Issue | lines: 6-8 -->
+## Summary of Issue
+In ComStock primary and secondary school models, the heating and cooling setpoint schedules do not follow the school calendar. School zones are held at occupied setpoints on weekends, on holidays, and through the summer, which likely overstates school heating and cooling energy.
+

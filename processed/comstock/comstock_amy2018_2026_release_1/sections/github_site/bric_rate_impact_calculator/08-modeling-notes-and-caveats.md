@@ -1,0 +1,15 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/how_to_guides/bric_rate_impact_calculator.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/how_to_guides/bric_rate_impact_calculator.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/how_to_guides/bric_rate_impact_calculator.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/how_to_guides/bric_rate_impact_calculator.md | section: Modeling notes and caveats | lines: 230-243 -->
+## Modeling notes and caveats
+
+- **Single-year, load-only analysis.** Bills are computed for one year of simulated load (AMY 2018 weather) with no on-site generation, net metering, escalation, or multi-year effects.
+- **Simulated buildings, statistical weights.** Results describe the *modeled stock*. Individual real buildings will differ, and small filtered samples (fewer than 30 models) make even stock-level statistics unreliable. The app warns when this happens. See also [Sample Size Considerations](docs/resources/explanations/sample_size_considerations.md).
+- **ComStock weighted-load billing.** Nonlinear tariff features are evaluated at aggregate scale for ComStock (see [ComStock: per-row weights, pre-weighted bills](#comstock-per-row-weights-pre-weighted-bills)).
+- **Electricity-only decomposition.** Charge components, monthly profiles, peak demand, and the rate sweep are electricity only. Fuel bills are annual and independent of the electricity tariff.
+- **Fuel fixed charges require consumption.** A fuel rate's monthly fixed charge is billed only to buildings with non-zero consumption of that fuel; all-electric buildings pay nothing under an assigned gas, propane, or oil rate.
+- **Rate eligibility windows** use URDB's declared limits. Peak-kW bounds are compared against the building's maximum monthly peak; monthly-kWh bounds are compared against annual consumption ÷ 12. Buildings with missing data are treated as eligible.
+- **Energy burden** relies on binned-income midpoints (described above) and modeled bills, so read shares as indicative.
+- **Non-applicable buildings** keep their baseline load under upgrade scenarios. When comparing all filtered buildings, upgrade-scenario statistics blend measure effects with pure rate effects for those buildings.
+- **Error rows.** Occasional PySAM failures (malformed profiles, degenerate rates) produce rows with a non-null `error`. They're counted in the Calculation Errors metric and excluded from all statistics.
+- **Caching.** Metadata and load profiles are cached under the output directory, and reruns reuse them. Delete the cache folder to force fresh downloads after a dataset release changes.
+
+If you encounter issues or have suggestions, [open an issue](https://github.com/NatLabRockies/buildstock-rate-impact-calculator/issues) on the calculator's repository or contact [ComStock@nlr.gov](mailto:ComStock@nlr.gov).

@@ -1,0 +1,5 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/for_state_local/for_state_local.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/for_state_local/for_state_local.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/for_state_local/for_state_local.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/for_state_local/for_state_local.md | section: For State and Local Government Users | lines: 2-5 -->
+# For State and Local Government Users
+
+This page is designed to support state and local government users in applying ComStock to their energy and planning efforts. Here, you’ll find analysis products developed by the ComStock team that highlight insights at regional and local scales. You’ll also find user guides and resources to help you conduct your own analyses, so you can tailor ComStock data to the unique needs of your local building stock.
+

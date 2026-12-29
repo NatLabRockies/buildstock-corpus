@@ -1,0 +1,4 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/humidification_electricity_known_issue.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/humidification_electricity_known_issue.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/humidification_electricity_known_issue.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/humidification_electricity_known_issue.md | section: Impacts on Energy Results | lines: 15-17 -->
+## Impacts on Energy Results
+The impact is small. In the baseline, humidification is about 0.0006% of the stock’s electricity and at most 0.8% of any one building model’s electricity. Totals are correct; only the end-use breakdown is incomplete.
+

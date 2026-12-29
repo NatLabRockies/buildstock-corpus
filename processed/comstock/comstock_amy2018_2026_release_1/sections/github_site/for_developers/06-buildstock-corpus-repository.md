@@ -1,0 +1,6 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/for_developers/for_developers.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/for_developers/for_developers.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/for_developers/for_developers.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/for_developers/for_developers.md | section: BuildStock Corpus Repository | lines: 39-43 -->
+## BuildStock Corpus Repository
+`buildstock-corpus` publishes ComStock's documentation in an AI-ready form: clean Markdown for every page on this website, the reference documentation, and every upgrade measure report, organized by dataset release. Every file opens with a provenance header naming its source, publication status, and corpus release tag, so an LLM or agent can read and cite it directly without scraping this site. Each corpus build is tagged and tags never move, so a citation resolves to the same text later. Agents should start with the repository's `AGENTS.md`, which explains how to read and cite the corpus, or with this site's [llms.txt]().
+
+[BuildStock Corpus Repository](https://github.com/NatLabRockies/buildstock-corpus)
+

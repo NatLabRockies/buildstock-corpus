@@ -1,0 +1,52 @@
+<!-- comstock comstock_amy2018_2026_release_1 | technical_reference | documentation/reference_doc/4_8_service_water_heating.tex | status: site_page | source_url: https://github.com/NatLabRockies/ComStock/blob/59c1110c58b007070b94cc27e17b805eca817c47/documentation/reference_doc/4_8_service_water_heating.tex | publication_url: https://natlabrockies.github.io/ComStock.github.io/assets/files/comstock_reference_documentation_2026_1.pdf | corpus_version: comstock_amy2018_2026_release_1-v1 -->
+# Service Water Heating
+
+Service water heating (SWH) includes all water heating usage other than space heating and process requirements. This includes general water heating for uses such as sink faucets and showers, but also building-type-specific uses like commercial dish washing and laundry. This section describes how SWH equipment, fuel type, and usage is incorporated into ComStock models.
+
+## Service Water Heating Fuel Type
+
+It would be logical to assume that the SWH system in a building would use the same fuel as the space heating system. An examination of the CBECS 2012 data (U.S. Energy Information Administration 2012) shows that this is the most common case, but it is not always true. In particular, it appears that building types that have large SWH loads, such as hotels and hospitals, are much more likely to use natural gas for SWH, regardless of what their space heating fuel is, presumably because of fuel cost differences. In contrast, building types with low SWH loads are more likely to use electricity for SWH, presumably because of the ease and cost of running wiring compared to installing natural gas piping.
+
+To represent this variability, we used the CBECS 2012 data to create a distribution of SWH fuels for each combination of space heating fuel and building type. The resulting distribution of floor area served by various SWH fuels is shown in Figure “Area-weighted distribution of service water heating fuel by space heating fuel and building type.”. As described in Section “Heating, Ventilating, Air Conditioning, and Refrigeration”, the prevalence of different space heating fuel varies considerably by county. Because the service water heating fuel depends on the space heating fuel, the probabilities at a stock level are heavily skewed toward the more common space heating fuels, as shown in Figure “Floor area served by each service water heating fuel by space heating fuel and building type.”.
+
+<figure id="fig:swh_fuel_dist">
+<img src="figures/swh_fuel_dist.png" />
+<figcaption>Area-weighted distribution of service water heating fuel by space heating fuel and building type.</figcaption>
+</figure>
+
+<figure id="fig:swh_fuel_area">
+<img src="figures/swh_fuel_area.png" />
+<figcaption>Floor area served by each service water heating fuel by space heating fuel and building type.</figcaption>
+</figure>
+
+## Service Water Heating Usage
+
+Hot water use is a property of what happens in a space, not of the building that contains it, so SWH draws are defined per space type. Each space type that uses hot water resolves to a water use equipment record that lists one or more draws, each with a peak flow rate per square foot of the space’s floor area, the mixed water temperature delivered at the fixture (110°F for hand washing and showers, 120°F for general kitchen use, 140°F for laundry, 180°F for dish sanitizing), the sensible and latent fractions of the draw that enter the space, and the type of loop that serves the draw. The records were carried over from the DOE prototype and reference building models and the DEER prototypes, with each prototype space type crosswalked onto its space type name so that exactly one record owns each space type. Table “Service water heating draws by space type: the stock record each space type resolves to, and the building-type overrides the ComStock building type definitions apply on top of it. Peak flow is gal/h per ft2 of the space's floor area. ``Shared'' draws are served by the building water heater, ``One Per Space'' draws by a point-of-use heater in the space, and ``Dishwasher Booster'' draws by the 180 F booster loop.” lists the draws for every space type that uses hot water.
+
+Because one kitchen record cannot describe both a restaurant kitchen and a hospital kitchen—the restaurant draws roughly six times as much hot water per square foot—the building type definitions (Section “The Building Specification”) override the draw where a building type uses a space differently from the generic type record. Restaurant, hotel, and hospital kitchens, outpatient treatment rooms, and hotel guest rooms carry such overrides, and they are listed alongside the stock records in Table “Service water heating draws by space type: the stock record each space type resolves to, and the building-type overrides the ComStock building type definitions apply on top of it. Peak flow is gal/h per ft2 of the space's floor area. ``Shared'' draws are served by the building water heater, ``One Per Space'' draws by a point-of-use heater in the space, and ``Dishwasher Booster'' draws by the 180 F booster loop.”. An override states only the fields it changes; a draw it sets to zero is not created.
+
+Each draw is placed in every space of its space type and sized on that space’s floor area. SWH usage for a given time step is the draw’s peak flow rate multiplied by the usage fraction schedule for the time step. The usage fraction schedule is the hot water equipment schedule of the space type’s parametric schedule set (Section “Occupancy Schedules”), derived from the space type’s occupancy schedule in the same way as its lighting and equipment schedules, so hot water draws follow the building’s sampled hours of operation and the space type’s own daily pattern. Space types with no hot water equipment schedule in their set draw no hot water.
+
+## Service Water Heating System Type
+
+The loop type of each draw determines how it is served. Draws of the “Shared” type are connected to a single building service water loop with one storage water heater, sized on every draw it serves. The building water heater is a storage tank style heater, either fuel combustion (natural gas, fuel oil, or propane) or electric resistance, as discussed in Section “Service Water Heating Fuel Type”; models with district heating as the fuel type receive hot water from off-site and include no on-site water heater. ComStock does not currently model instantaneous or heat pump water heaters. Offices, primary schools, outpatient buildings, hospitals, hotels, and full service restaurants are modeled with a recirculating loop and pump; other building types have a non-recirculating loop. Piping losses are included on the building loop.
+
+Draws of the “One Per Space” type, which represent the point-of-use heaters under a restroom sink or in a tenant space, are served by a dedicated electric heater in the space, sized to that space’s draws with a minimum under-counter tank size and no distribution piping. A point-of-use loop serving a multiplied zone serves every copy of the space.
+
+Dish sanitizing in food preparation space types is served by a booster water heater. The booster draw is placed on its own 180°F loop whose heat exchanger sits on the demand side of the building loop, so the building water heater preheats every gallon the booster delivers from the mains temperature to 140°F and the electric resistance booster heater adds only the final rise to 180°F. The building water heater is sized on the booster draws as well as its own, so that the preheat load is accounted for.
+
+The design temperature of the building water heater is 140°F, with a 3.6°F deadband. The booster loop runs slightly above its 180°F fixture target so that its tank still delivers 180°F at the low end of its cycling band. The ambient air temperature for tank heat loss is assumed to be 72°F. No parasitic losses or part load performance modifiers are included at this time.
+
+## Service Water Heating Efficiencies
+
+ComStock water heater efficiencies follow the requirements of ASHRAE-90.1. ComStock currently only models non-condensing units, so water heaters with a combustion fuel source are all roughly 80% efficient, whereas electric resistance water heaters are roughly 100% efficient. The efficiency parameters used to calculate the exact water heater efficiencies are summarized in Table “Water Heating Efficiency by HVAC Template, Heater Capacity, and Fuel Type” based on SWH template, SWH fuel type, and SWH heater capacity.
+
+<div id="refs" class="references csl-bib-body hanging-indent">
+
+<div id="ref-eia2012cbecs" class="csl-entry">
+
+U.S. Energy Information Administration. 2012. *2012 Commercial Building Energy Consumption Survey (CBECS)*. Http://www.eia.doe.gov/emeu/cbecs/.
+
+</div>
+
+</div>

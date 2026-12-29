@@ -1,0 +1,5 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/comstock_calibration.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/comstock_calibration.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/comstock_calibration.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/comstock_calibration.md | section: Other Notes | lines: 85-88 -->
+## Other Notes
+- Always consider sample size (see [Sample Size Considerations](docs/resources/explanations/sample_size_considerations.md)).
+- Consider the granularity of input data for a given aspect of the model when assessing ComStock for your use case.
+- ComStock has received minimal natural gas calibration at this point, but there are ongoing efforts to improve this aspect of the model (see [Gas Consumption Underrepresented](docs/resources/explanations/gas_consumption_underrepresented.md)).

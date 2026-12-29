@@ -1,0 +1,5 @@
+<!-- comstock comstock_amy2018_2026_release_1 | technical_reference | documentation/reference_doc/5_outputs.tex | status: site_page | source_url: https://github.com/NatLabRockies/ComStock/blob/59c1110c58b007070b94cc27e17b805eca817c47/documentation/reference_doc/5_outputs.tex | publication_url: https://natlabrockies.github.io/ComStock.github.io/assets/files/comstock_reference_documentation_2026_1.pdf | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: technical_reference/documentation/reference_doc/5_outputs.md | section: Building Summary Statistics | lines: 134-137 -->
+## Building Summary Statistics
+
+In addition to the building input characteristics, ComStock outputs include a variety of summary statistic information about the building. These statistics captures building characteristics that result from the complex rules that are applied to HVAC systems after sizing routines and are therefore not easy to discern from the building input characteristics. Units for these outputs are described in the files that accompany the ComStock data sets. Names and descriptions for these summary statistics are included in Table “Building Summary Statistics”
+

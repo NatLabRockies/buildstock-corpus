@@ -1,0 +1,4 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/school_setpoint_schedules_known_issue.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/school_setpoint_schedules_known_issue.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/school_setpoint_schedules_known_issue.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/school_setpoint_schedules_known_issue.md | section: Impacts on Energy Results | lines: 15-17 -->
+## Impacts on Energy Results
+Heating and cooling energy in primary and secondary schools is likely overstated. Other building types and other end uses are not affected.
+

@@ -1,0 +1,5 @@
+<!-- comstock comstock_amy2018_2026_release_1 | upgrade_measures | docs/upgrade_measures/env_ext_window_replacement.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/upgrade_measures/env_ext_window_replacement.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/upgrade_measures/env_ext_window_replacement.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: upgrade_measures/unpublished_docs/upgrade_measures/env_ext_window_replacement.md | section: 4.1  Applicability | lines: 104-107 -->
+## 4.1  Applicability
+
+This measure is applicable to models of all building types with existing windows. Triple pane windows are excluded from this analysis because they are already high-performing. However, triple pane windows are a very low percentage of windows in the commercial building stock. This measure effectively replaces windows in over 99% of ComStock baseline models.
+

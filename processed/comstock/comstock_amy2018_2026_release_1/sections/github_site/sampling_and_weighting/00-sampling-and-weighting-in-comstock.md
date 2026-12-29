@@ -1,0 +1,7 @@
+<!-- comstock comstock_amy2018_2026_release_1 | github_site | docs/resources/explanations/sampling_and_weighting.md | status: site_page | source_url: https://github.com/NatLabRockies/ComStock.github.io/blob/13449c66a4a998991212fbe618cdd7860ebd9796/docs/resources/explanations/sampling_and_weighting.md | publication_url: https://natlabrockies.github.io/ComStock.github.io/docs/resources/explanations/sampling_and_weighting.html | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: github_site/docs/resources/explanations/sampling_and_weighting.md | section: Sampling and Weighting in ComStock | lines: 2-7 -->
+# Sampling and Weighting in ComStock
+
+**_This explanation applies to ComStock datasets from 2024 Release 1 and earlier. For datasets from 2024 Release 2 and later, see the [New ComStock Sampling Method](docs/resources/explanations/new_sampling_method.md) explanation._**
+
+Within ComStock, U.S. commercial building characteristics are sampled such that each building energy model (BEM) represents not a real individual building at a specific address, but instead, a small representative portion of the overall stock. In this explanation, we overview how these building samples are generated, what the weights of each sample represent, and how weights can be used to customize results. This explanation condenses information from the more detailed technical explanation found in the [ComStock Reference Documentation](docs/resources/resources.md#references).
+

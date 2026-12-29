@@ -1,0 +1,8 @@
+<!-- comstock comstock_amy2018_2026_release_1 | upgrade_measures | measure_pdfs/95005.pdf | status: osti_pdf | source_url: https://docs.nlr.gov/docs/fy25osti/95005.pdf | publication_url: https://docs.nlr.gov/docs/fy25osti/95005.pdf | corpus_version: comstock_amy2018_2026_release_1-v1 | corpus_path: upgrade_measures/measure_pdfs/95005.md | section: Geothermal Heat Pumps + High Efficiency Envelope Package | lines: 7-13 -->
+## Geothermal Heat Pumps + High Efficiency Envelope Package
+
+Marlena Praprost
+
+National Renewable Energy Laboratory Technical Report NREL/TP-5500-95005 September 2025
+
+<!-- decorative image omitted: image_000001 (wordmark; no description by the figure standard) -->
