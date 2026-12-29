@@ -1,0 +1,234 @@
+# Hand-authored figure descriptions and table corrections for measure_pdfs/99409.pdf
+#
+# NLR ComStock measure documentation for pkg_0012 (Photovoltaics With 40% Rooftop Coverage With
+# Roof Insulation), published as NLR/TP-5500-99409 (November 2026). Until the 2026 Release 1
+# build the measures page linked a pre-publication draft the ComStock site served from
+# assets/files/ (site PRs #205, #206), and this sidecar sat beside that draft as
+# upgrade_measures/assets/files/ComStock Measure Doc_PV with Roof Insulation.yaml. The page
+# now links the OSTI report, so the sidecar moved here and every entry was pinned again
+# against the published PDF on 2026-12-29.
+#
+# docling extracts each figure as a bare ![Image](...) ref: the caption survives above it,
+# but the chart itself is invisible to retrieval. Each figure entry is image-anchored
+# (figures: schema, overlays/README.md): the ref is rewritten with a hand-written alt and a
+# description paragraph is injected below for retrieval.
+#
+# Scope: 6 figure descriptions, 3 table replacements and 1 checked table. image_000000 is the
+# report's cover art and image_000001 the wordmark; the build omits both as decorative, and
+# Figure 1 is image_000002 (in the draft, which had no cover, it was image_000001).
+#
+# What differs from the draft (the published report has 26 pages, the draft 24: a cover and
+# a title page come first, so every table and figure is two PDF pages later):
+#   * The figures were drawn again: all six bitmaps have new hashes. Each was looked at
+#     beside its description on 2026-12-29; the numbers the descriptions quote (4,987 and
+#     4,833 TBtu; 129, 97 and 94 billion USD; the state and climate-zone ranges; the model
+#     counts) are unchanged, so the descriptions stand as written on 2026-10-16.
+#   * The text of Tables 1, 2, 5 and 8 is the same as in the draft (text layer of pages 5,
+#     6, 14 and 19, and a 1.5x render of each page).
+#   * The report has a List of Acronyms the draft did not; docling emits it as a table.
+#
+# Tables, as docling's ACCURATE table mode extracts them from the published PDF:
+#   * Table 1 (page break iv/v, PDF pages 5 and 6): two grids, three rows and then two, with
+#     the end of the Performance Assumptions cell loose between them. In the draft it was
+#     one grid of three rows, and the Applicability row label became a "## Applicability"
+#     heading that a text repair demoted. Here that row is in the second grid, so the repair
+#     is gone, and the entry removes both grids (`also_removes`). The loose lines are left
+#     in place, as they were for the draft.
+#   * Table 2: its grid sits under the Table 3 caption, as in the draft, and is now
+#     scrambled in four of its five rows. In the draft the grid had the same two displaced
+#     cells as Table 8's and the same fingerprint, so the entry had to name the caption it
+#     sat under (`replaces.under_caption`). Here the fingerprint is the grid's alone.
+#   * Table 8: the same two displaced cells as in the draft, and the same fingerprint. In
+#     the draft docling wrote this caption as a level-2 heading and the entry was
+#     `uncaptioned`; here the caption is an ordinary line, so the entry is placed against it.
+#   * Table 5: all eight zones, same fingerprint as in the draft. Recorded under `checked:`.
+#   * Tables 3, 4, 6, 7 and 9 were compared with the text layer of pages 6, 13, 14, 17 and 21
+#     on 2026-12-29 and carry every value under the right label. Table 7 repeats the merged
+#     Upgrade cell on each of its rows (the draft's grid wrapped it across two rows). Table
+#     4's "Title and Azimuth" is as printed (source typo, not corrected). docling writes the
+#     Table 9 caption as a level-2 heading. None of the five has a `checked:` entry: whether
+#     ComStock's measure reports get one for every table is not decided yet.
+#
+# Authoring notes:
+#   * method is vision-description: these interpret a chart rather than copy legible cells.
+#     Headline numbers were read off the figures and should get a human QA pass.
+#   * Depth follows the 2026-08-21 standard (FIGURE_DESCRIPTIONS_ROLLOUT.md section 2.1).
+#   * Every entry pins the on-disk PNG sha256; a repointed bitmap drops the injection.
+
+product: comstock
+release: comstock_amy2018_2026_release_1
+source_id: upgrade_measures
+source_path: measure_pdfs/99409.pdf
+source_url: https://docs.nlr.gov/docs/fy27osti/99409.pdf
+publication_url: https://docs.nlr.gov/docs/fy27osti/99409.pdf
+figures:
+- source_image: 99409_images/image_000002_6b8206a69e34010b3de3be6f4d0dc96e26c0e1a11377d6fa2051a712e55167b1.png
+  source_image_sha256: 10f078a31ab989f8b56d0cedd9f2a887be49dfe3a887b34719f27679aa178f44
+  method: vision-description
+  described_utc: '2026-10-16'
+  alt: "Figure 1: stacked bar chart of annual site energy by end use and fuel for Baseline, Add_PV_40pct and Package_12"
+  description: |-
+    Figure 1: stacked bar chart of annual energy consumption in TBtu (y, -2000 to 5000) for three
+    scenarios: Baseline, Add_PV_40pct and Package_12. Stacks above zero are end use by fuel (heating,
+    cooling, interior equipment, lighting, fans, water systems); below zero, photovoltaics used on
+    site and excess exported. Totals above zero fall from 4,987 to 4,833 TBtu with the package. See
+    Table 8 for savings by fuel.
+- source_image: 99409_images/image_000003_e69fb9b46b705610a7c241bae4b4fc2bd906edf95536ceb3100ae09ecb6ee508.png
+  source_image_sha256: c878a100c399cf20c7672f86411c7f2d0cc9b189f61f02461f9df68e888a749a
+  method: vision-description
+  described_utc: '2026-10-16'
+  alt: "Figure 2: three-panel stacked bars of annual utility bills under max, mean and min electricity rates, three scenarios"
+  description: |-
+    Figure 2: three stacked bar panels (max, mean and min electricity rate) of annual utility bill in
+    billion USD 2022 (y, 0 to about 150), bars for Baseline, Add_PV_40pct and Package_12, stacked by
+    electricity, natural gas, propane and fuel oil. Under the mean rate the bill falls from 129 to 97
+    (-25%) with PV alone and to 94 (-27%) with the package. See Table 9.
+- source_image: 99409_images/image_000004_783ef87515506f8b1885630e2782c3e5a568058d83b2fc4134e9da5cf5172060.png
+  source_image_sha256: 291ba9b375db814608a6a59350fa22cfaeed8902f4d7697acfbf61bfb14b8972
+  method: vision-description
+  described_utc: '2026-10-16'
+  alt: "Figure 3: choropleth map of median percent total site energy savings by state, Package_12"
+  description: |-
+    Figure 3: choropleth map of the contiguous United States shading each state by median percent
+    total site energy savings for the PV plus roof insulation package, darker green for higher. Values
+    run from about 1.3% (Florida, California) to about 3.9% in the central and upper Midwest; most
+    northern states sit between 3% and 4%, Gulf and Southwest states between 1% and 3%.
+- source_image: 99409_images/image_000005_f0ed403ea92870ef96c23e2b803914c6320c82e656723ead97df4e40ce0b220a.png
+  source_image_sha256: 9b0a31108ea0b02aa18d4a9c1c87bcb8e06353fcd4431e187c4fa6c531d148c2
+  method: vision-description
+  described_utc: '2026-10-16'
+  alt: "Figure 4: choropleth map of median percent net site energy savings by state, Package_12"
+  description: |-
+    Figure 4: choropleth map of the contiguous United States shading each state by median percent
+    net site energy savings (purchased electricity after on-site PV), darker green for higher. The
+    Southwest leads, roughly 50% to 60% in New Mexico, California and Arizona; the Northeast and
+    upper Midwest are lowest at roughly 24% to 31%. Net savings exceed total site savings (Figure 3)
+    because exported PV counts against purchases.
+- source_image: 99409_images/image_000006_36c32eda41581725de13459240ef8b5f3c16714bda96dd5e7f221b3cd20c610e.png
+  source_image_sha256: 5d1027d140c5579555a62d3444452c1c35877f7252be345191a06aaefcb931fb
+  method: vision-description
+  described_utc: '2026-10-16'
+  alt: "Figure 5: violin and box plots of percent annual utility bill savings by fuel type for Package_12 (unweighted)"
+  description: |-
+    Figure 5: horizontal violin plots with inset box plots of percent annual utility bill savings
+    (x, -160 to 100) for the package, one row per bill: propane state average (n=3,383), fuel oil state
+    average (n=1,486), natural gas state average (n=60,495), electricity with mean rate (n=124,410)
+    and bill mean (n=124,424). Electricity and total-bill medians sit near 30% to 35%; fuel bills near
+    5% to 10%, with long negative tails. See Table 9.
+- source_image: 99409_images/image_000007_f962b3b40b1025e8d9a119fbf7bfbd8dc6033bcbbdf87ce6ffd1f821238fe8f1.png
+  source_image_sha256: 656ab9542cff8a4cc7d2bfe6fbcd8c6d7eb5e1c5555719bf28c50c98460657ff
+  method: vision-description
+  described_utc: '2026-10-16'
+  alt: "Figure 6: violin and box plots of percent annual utility bill savings by ASHRAE climate zone for Package_12"
+  description: |-
+    Figure 6: horizontal violin plots with inset box plots of percent annual utility bill savings
+    (x, -100 to 80) for the package, one row per ASHRAE climate zone from 1A to 8 with model counts
+    (n=669 in zone 8 to n=19,709 in 4A). Medians fall between about 20% and 40%, highest in the hot
+    zones 2A, 2B and 3B and lowest in the cold zones 6A, 7 and 8. Distributions skew negative.
+tables:
+- label: "Table 1"
+  caption: "Summary of Key Modeling Specifications"
+  source_pdf: measure_pdfs/99409.pdf
+  source_pdf_sha256: 2e1be1b80ff52015cf7fc8f46aff6eacc6b521e474832a72e52d7ac68cbecdef
+  page: 5
+  method: pdf-text-layer (cell text, pages iv-v) + vision (row layout from the page renders)
+  transcribed_utc: '2026-10-16'
+  replaces:
+    table_sha256: f455375ea2f86b92acb93ee72cac5f94236433b8e547debfc37bea68a85cd0ee
+    also_removes:
+      - 609c84861758a466bc0c450c8655097b0bbcbd7974006bd6a2bd08edc6fd6051
+    why: |
+      The table spans the page break between pages iv and v (PDF pages 5 and 6), and docling
+      emitted it as two grids. The first holds the three rows on page iv; its Performance
+      Assumptions cell stops in the middle of the third bullet ("Total rated"). The second
+      holds the Applicability and Release rows from page v, with the Applicability row as
+      its header row. The end of the third Performance Assumptions bullet and the whole of
+      the fourth fell out as loose lines between the two grids. This entry removes both
+      grids and restores the five-row table as printed; the loose lines are left in place.
+      The table is decomposed into three blank-line-separated groups, each repeating the
+      Package Title header row, so no single paragraph exceeds the chunker's
+      1400-character limit.
+  markdown: |
+    | Package Title: | Photovoltaics With 40% Rooftop Coverage With Roof Insulation |
+    |---|---|
+    | Technology Description | • This study investigates the impact of adding 40% rooftop PV coverage to the U.S. commercial building stock and improves rooftop insulation. • The purpose is to couple 40% rooftop PV coverage with improved roof insulation to investigate the combined effect. • Net metering impacts on calculated utility bills are not included in this study. For these metrics, the PV panels simply reduce the electricity demand on the building meter at the time of generation with no resale back to the utility. However, the ComStock public dataset includes excess PV generation, enabling users to estimate these impacts as needed. |
+
+    | Package Title: | Photovoltaics With 40% Rooftop Coverage With Roof Insulation |
+    |---|---|
+    | Performance Assumptions | • This scenario package combines two existing ComStock measures: PV with 40% rooftop coverage and improved rooftop insulation. See these documents for a more comprehensive overview of assumptions and interpretations. This document highlights some key points. • Panels are modeled as higher performance with 21% rated efficiency, 96% inverter efficiency, 1.10 direct current/alternating current (DC/AC) ratio, 14% system losses, and azimuth/tilt angles that vary by location. • Total panel area is modeled at 40% of the roof area for each model. Total rated PV power for a building is based on the calculated total panel area and the assumed efficiency of 21%. • The roof insulation measure increases the R-value of the existing building to align with the recommended values from the Advanced Energy Design Guide (AEDG) for Small to Medium Office Buildings: 50% Energy Savings [1]. Target R-values range between R-21 and R-38 for climate zones 1-8, respectively. |
+
+    | Package Title: | Photovoltaics With 40% Rooftop Coverage With Roof Insulation |
+    |---|---|
+    | Applicability | • The addition of 40% rooftop coverage is applied to all ComStock models. • The rooftop insulation measure is applied only to models where the existing roof insulation is less than the values recommended in the Advanced Energy Design Guide. |
+    | Release | • 2025 Release 2: 2025/comstock_amy2018_release_2/ |
+- label: "Table 2"
+  caption: "Summary of Key Results for Annual Site Energy Savings"
+  source_pdf: measure_pdfs/99409.pdf
+  source_pdf_sha256: 2e1be1b80ff52015cf7fc8f46aff6eacc6b521e474832a72e52d7ac68cbecdef
+  page: 6
+  method: pdf-text-layer
+  transcribed_utc: '2026-10-16'
+  replaces:
+    table_sha256: b409359a7bbd8fa4f1e1a1afb049c2e7e9732ccd03fd8518f703c0663202e0c9
+    why: |
+      docling emitted this grid below the Table 3 caption instead of its own, so a reader
+      sees "Summary of Key Results for Annual Utility Bill Savings" followed by TBtu figures.
+      Four of its five rows are scrambled as well: the Natural Gas and Electricity rows
+      have lost their labels to the last column ("Natural Gas 5.7%", "Electricity
+      (Purchased)") and their values sit one or two columns to the left, the Propane row
+      runs label and value together ("Propane 7.7%", "7.7% 3.2"), and the Fuel Oil label is
+      split between the first and last columns. Only the Total row is as printed. The text
+      layer and the render of page 6 carry five rows of four cells each. Table 3's own grid
+      follows its note and is left alone. Table 8 in the Results chapter repeats this table
+      value for value; docling emits a different faulty grid for it, which has its own
+      entry below.
+  markdown: |
+    | Fuel Type | Percent Savings (All Buildings) | Percent Savings (Applicable Buildings Only) | Absolute Savings (TBtu) |
+    |---|---|---|---|
+    | Natural Gas | 5.7% | 5.7% | 81.6 |
+    | Electricity (Purchased) | 33.8% | 33.8% | 1,123.5 |
+    | Propane | 7.7% | 7.7% | 3.2 |
+    | Fuel Oil | 8.6% | 8.6% | 4.5 |
+    | Total | 24.9% | 24.9% | 1,212.9 |
+- label: "Table 8"
+  caption: "Summary of Key Results for Annual Site Energy Savings"
+  source_pdf: measure_pdfs/99409.pdf
+  source_pdf_sha256: 2e1be1b80ff52015cf7fc8f46aff6eacc6b521e474832a72e52d7ac68cbecdef
+  page: 19
+  method: pdf-text-layer
+  transcribed_utc: '2026-12-24'
+  replaces:
+    table_sha256: ab2fffd1d78786aecaa98a696aa7f25f990aaabef318c47d71fd2c54495d63f4
+    why: |
+      Under docling's ACCURATE table mode two cells are displaced: the Natural Gas row
+      label sits in the last column beside its value ("Natural Gas 81.6") and the row's
+      first cell is empty, and the Electricity row's second percentage sits in the last
+      column ("33.8% 1,123.5") and its own cell is empty. The text layer and the render of
+      page 19 carry five rows of four cells each. The same table is printed as Table 2 in
+      the executive summary, where docling emits a different faulty grid; the Table 2
+      entry above replaces that one.
+  markdown: |
+    | Fuel Type | Percent Savings (All Buildings) | Percent Savings (Applicable Buildings Only) | Absolute Savings (TBtu) |
+    |---|---|---|---|
+    | Natural Gas | 5.7% | 5.7% | 81.6 |
+    | Electricity (Purchased) | 33.8% | 33.8% | 1,123.5 |
+    | Propane | 7.7% | 7.7% | 3.2 |
+    | Fuel Oil | 8.6% | 8.6% | 4.5 |
+    | Total | 24.9% | 24.9% | 1,212.9 |
+checked:
+- label: "Table 5"
+  caption: "AEDG Overall Target Roof Assembly Performance Characteristics by Climate Zone"
+  source_pdf: measure_pdfs/99409.pdf
+  source_pdf_sha256: 2e1be1b80ff52015cf7fc8f46aff6eacc6b521e474832a72e52d7ac68cbecdef
+  page: 14
+  table_sha256: a8fa4e76d032424aea4d3667ee87735257968f7618e9292fd8de6be34836adf9
+  verdict: correct
+  checked_utc: '2026-12-29'
+  note: >-
+    Eight zones, 1 to 8, with R-values 21, 26, 26, 33, 33, 33, 37, 37, as on the page and in
+    its text layer. The unit's superscript is flattened: the grid reads "hr ft 2 F" where
+    the page prints ft². The grid is the one docling emitted for the pre-publication draft
+    (same fingerprint), which was checked on 2026-12-24; it was compared again with the
+    published report on 2026-12-29. docling's FAST table mode dropped the zone 1 column,
+    and 2025 release 3 (-v3) replaced the grid with a transcription; ACCURATE mode carries
+    the column.
