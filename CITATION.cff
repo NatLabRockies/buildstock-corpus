@@ -10,10 +10,12 @@ type: dataset
 title: "buildstock-corpus: AI-ready ComStock and ResStock documentation corpus"
 abstract: >-
   The documentation of ComStock and of ResStock -- each product's technical reference, its
-  site's pages, and its upgrade-measure reports -- extracted to clean, release-tagged
+  site's pages, its upgrade-measure reports, and for ComStock the files published beside
+  the data on the OEDI data lake -- extracted to clean, release-tagged
   markdown with a provenance manifest, hand-authored transcriptions of tables and figures
   the extractors cannot recover, a human-readable map, and a machine index. One dataset
-  release of one product per folder: ComStock 2025 release 3
+  release of one product per folder: ComStock 2026 release 1
+  (comstock_amy2018_2026_release_1), ComStock 2025 release 3
   (comstock_amy2018_2025_release_3) and ResStock 2025 release 1
   (resstock_amy2018_2025_release_1).
 authors:
@@ -24,12 +26,13 @@ repository-code: https://github.com/NatLabRockies/buildstock-corpus
 url: https://github.com/NatLabRockies/buildstock-corpus
 license: BSD-3-Clause
 # Each product has its own release tag. Current tags:
-#   ComStock  comstock_amy2018_2025_release_3-v3  (2026-10-16)
+#   ComStock  comstock_amy2018_2026_release_1-v1  (2026-12-29)
 #   ResStock  resstock_amy2018_2025_release_1-v1  (2026-11-12)
+# ComStock's earlier release stays at comstock_amy2018_2025_release_3-v3 (2026-10-16).
 # `version` below is the most recent of them; cite the tag of the product you read, and
 # replace it with a later one if that is what you read. No DOI is minted for this corpus.
-version: resstock_amy2018_2025_release_1-v1
-date-released: 2026-11-12
+version: comstock_amy2018_2026_release_1-v1
+date-released: 2026-12-29
 keywords:
   - ComStock
   - ResStock

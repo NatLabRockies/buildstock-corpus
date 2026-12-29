@@ -3,30 +3,72 @@
 One entry per corpus build that is tagged. Tags are named `<release id>-v<N>` after the
 dataset release the build documents, and never move. Two products share this file
 (ComStock and ResStock), each with its own tags; a product's newest tag is its topmost
-entry, and a product's folder exists only at its own tags and on `main`. Entries list documents added, removed
+entry. A tag is the record of its own release folder: read a folder at its own tag (a tag
+older than a folder does not contain it). Entries list documents added, removed
 or changed (by input hash), overlays changed, and tooling changes that alter output.
 `bsc changelog --from <tag>` computes the document-level part from two manifests, telling a
 document re-rendered by a tooling change (body hash moved) from one merely re-stamped with
 the new version, and `--append` inserts it here; the bullets saying *why* documents were
 re-rendered are written by hand above it.
 
-## Unreleased — tooling for the next release
+## comstock_amy2018_2026_release_1-v1 — 2026-12-29
 
-Not tagged, and no document of either product changes: the committed ComStock files are
-still the `comstock_amy2018_2025_release_3-v3` build and ResStock's the
-`resstock_amy2018_2025_release_1-v1` build. ComStock 2025 release 3 gets no `-v4` (owner
-decision, 2026-12-24: the 2026 dataset release is out), so the first build to use what is
-listed here is the next ComStock release. When that release is tagged, this entry is merged
-into its own.
+First tagged build of ComStock's 2026 dataset release, `comstock_amy2018_2026_release_1`:
+137 documents, 69 measures (61 documented, 8 tracked gaps), 8,966 chunks, 2,390 section
+files. It is a new release folder, so there is no earlier tag of it to diff against: this
+entry is the notes below and the document list. It also takes in the entry that stood here
+as "Unreleased — tooling for the next release" (PR #86), because this is the first build
+made with that tooling.
+
+ComStock 2025 release 3 gets no `-v4` (owner decision, 2026-12-24: the 2026 dataset release
+is out). Its folder is unchanged and stays at `comstock_amy2018_2025_release_3-v3`.
+ResStock's files are unchanged; its tag is still `resstock_amy2018_2025_release_1-v1`.
+
+### Sources
+
+- **Reference documentation**, 19 chapters, from LaTeX in `NatLabRockies/ComStock` at tag
+  `2026-1` (commit `59c1110`), status `site_page`. Its publication URL is the PDF the
+  ComStock site serves, `comstock_reference_documentation_2026_1.pdf`. The PDF was not
+  compared with the LaTeX at the tag.
+- **ComStock site**, 51 pages, from `NatLabRockies/ComStock.github.io` at `main` (commit
+  `13449c6`, 2026-12-29), status `site_page`. The 40 pages of 2025 release 3 `-v3` are all
+  still there, and 11 are new:
+  - the ComStock Comparison Dashboard explanation and the ComStock Building Counts
+    explanation;
+  - the BuildStock Rate Impact Calculator how-to guide and its installation page;
+  - seven known-issue pages: retail choice electricity bills (2024 release 1 through 2026
+    release 1), supply fan motor efficiency (2025 release 3), building weights (2025
+    releases 1, 2 and 3), package applicability columns (pkg_0008, pkg_0010, pkg_0011),
+    and three for 2026 release 1 (cluster ID and name mismatch, humidification
+    electricity, school setpoint schedules).
+- **Upgrade-measure documentation**, 59 documents for 61 of the 69 measures: 48 OSTI
+  reports (`osti_pdf`), and 5 PDFs and 6 measure pages that the site serves (`site_page`).
+  The measure list is the site's `measure_name_crosswalk_2026_1.csv`. Of the 61 documented
+  measures, 50 are documented by an OSTI report and 11 by the site.
+- **OEDI data lake**, 8 documents, status `dataset_file`: the first tagged build with
+  them. See "New source type" below.
+
+### What differs from 2025 release 3
+
+- **Upgrade ids are this release's.** 61 of the 65 measures that both releases have carry
+  a different upgrade id here. Do not carry an upgrade id from one release to the other;
+  use the measure id.
+- **Four new measures, none with documentation yet**: hvac_0032, hvac_0033, hvac_0034 and
+  ref_0001. With hvac_0021, dr_0009, dr_0010 and dr_0011 that makes eight tracked gaps
+  (four at `-v3`).
+- **pkg_0012 is documented by an OSTI report.** The measures page links Photovoltaics With
+  40% Rooftop Coverage With Roof Insulation as report 99409 (`measure_pdfs/99409.pdf`,
+  `osti_pdf`, 26 pages) where `-v3` had a draft PDF served by the site (`site_page`, 24
+  pages).
+- **19 more documents**: the 11 site pages and the 8 data lake documents (118 at `-v3`).
+- **The measure PDFs are converted in docling's ACCURATE table mode**, and the reference
+  chapters and site pages are built with the extractor changes listed under "What changed
+  in documents carried over" below.
+
+### New source type: files on the OEDI data lake (status `dataset_file`)
 
 The purpose is that data-access questions (what a column means, which file holds a state or
 a county, which upgrade id is which measure) can be answered from the corpus alone.
-
-Everything here was tried on 2026-12-23 in a local build of ComStock 2025 release 3 that is
-not released: 126 documents where `-v3` has 118, and `bsc validate` passed. The sizes and
-counts below that describe built documents come from that build.
-
-### New source type: files on the OEDI data lake (status `dataset_file`)
 
 A registry source of `type: oedi` reads files from the public bucket `oedi-data-lake`;
 nothing is cloned. It takes a `base_url`, the `files` to read (`.md`, `.tsv` or `.json`),
@@ -35,58 +77,52 @@ a walk of the release's folder. Each document's `source_url` carries the S3 vers
 bytes were served under, so the link returns the same text after the file is replaced; its
 `publication_url` is the plain address a reader opens.
 
-The registry of 2025 release 3 lists two such sources as the worked example for the next
-release's registry. No tagged build of that release contains them. What they produced in the
-local build (8 documents):
+The two sources of this release (8 documents, 596 chunks):
 
 - `oedi_data_lake` — the collection-level files, which cover every ComStock and ResStock
-  release on the data lake: `README.md` (28 KB as markdown), `AGENT_GUIDE.md` (23 KB, how
+  release on the data lake: `README.md` (28 KB as markdown), `AGENT_GUIDE.md` (24 KB, how
   object keys are built) and `KNOWN_ISSUES.md` (44 KB).
-- `oedi_release` — the release's own folder, `2025/comstock_amy2018_release_3`:
-  - `README.md` (15 KB).
-  - `data_dictionary.tsv` (309 KB as markdown): all 1,313 columns of the metadata and annual
+- `oedi_release` — the release's own folder, `2026/comstock_amy2018_release_1`:
+  - `README.md` (41 KB).
+  - `data_dictionary.tsv` (334 KB as markdown): all 1,332 columns of the metadata and annual
     results files, one paragraph per column with its data type, units, description and
     allowable enumerations, in the file's own words. Columns are grouped under 23 headings
     by the start of their name (`in.*`, `out.electricity.*`, `calc.weighted.*`, ...), and
-    each heading is its own section file; the largest, `out.emissions.*`, is 96 KB, the
-    next two (`out.params.*`, `calc.weighted.*`) 45 KB and 42 KB.
-  - `enumeration_dictionary.tsv` (47 KB): 438 values of 48 columns, one heading per column.
-  - `upgrades_lookup.json` (5 KB): the 66 upgrade ids and names, as a table.
-  - `folder_structure.json` (37 KB): generated by `bsc fetch` from a walk of the bucket,
-    not published by OEDI. The release's folder tree, with a path pattern per folder
-    (`.../by_state/upgrade=<upgrade>/state=<state>/`), how many values each partition has,
-    and real example keys with sizes for every kind of file: metadata, aggregates and
-    timeseries, by state, county and PUMA. Every key in it was returned by the bucket on the
-    date the document states.
+    each heading is its own section file; the largest, `out.emissions.*`, is 95 KB, the
+    next two (`out.params.*`, `calc.weighted.*`) 54 KB and 42 KB. The 39
+    `applicability.<measure>` columns, one per measure, are one group: a family whose every
+    column is `family.name`, with nothing after it, is filed under one heading the way
+    `in.*` is.
+  - `enumeration_dictionary.tsv` (58 KB): 592 values of 49 columns, one heading per column.
+  - `upgrades_lookup.json` (5 KB): the 70 upgrade ids and names (the baseline and 69
+    upgrades), as a table.
+  - `folder_structure.json` (35 KB): generated by `bsc fetch` from a walk of the bucket on
+    2026-12-29, not published by OEDI. The release's folder tree, with a path pattern per
+    folder (`.../by_state/upgrade=<upgrade>/state=<state>/`), how many values each partition
+    has, and real example keys with sizes for every kind of file. Every key in it was
+    returned by the bucket on the date the document states.
 
-Files are transcribed as published, including where the data lake's wording differs from
-the reference documentation (its definition of `weight`, for one).
+Files are transcribed as published, in the data lake's own words, including where its
+wording differs from the reference documentation.
 
-Also tried on the folder of the 2026 release, `2026/comstock_amy2018_release_1`, on
-2026-12-24, outside the repository: the same four files are there and all eight documents
-convert without a warning (the release README is 40 KB as markdown, the data dictionary
-334 KB with 1,332 columns). That dictionary has 39 new `applicability.<measure>` columns,
-one per measure. A family whose every column is `family.name`, with nothing after it, is
-filed under one heading the way `in.*` is, so they are one group of 39 and the dictionary
-has 23 headings; the 2025 dictionary renders exactly as before. The 2026 folder also holds
-`measure_name_crosswalk.csv` and `citation.txt`, which this source type does not read, and
-a `manifest.json` it has not been tried on.
+The registry of 2025 release 3 also lists two such sources, written as the worked example
+for this one. No tagged build of that release contains them.
 
-### The FAQ becomes addressable by question
+### The FAQ is addressable by question
 
 A page written as an HTML accordion, as the ComStock site's `docs/faq.md` is, is unfolded:
 each question becomes a heading (H3) under its topic (H2) with its answer as clean markdown
-beneath it. In the local build that page went from 7 headings for 46 questions to 53
-headings; `sections.json` gives each question the line range of its answer, and a chunk is
-filed under its own question. ResStock's FAQ already had this shape (its `<details>` blocks
-were unfolded for `-v1`).
+beneath it. That page has 47 questions under 5 topics here, 54 headings where `-v3` has 7;
+`sections.json` gives each question the line range of its answer, and a chunk is filed
+under its own question. ResStock's FAQ already had this shape (its `<details>` blocks were
+unfolded for `-v1`).
 
 ### New status value: `dataset_file`
 
 For a file published beside the data on the data lake: no OSTI number, not on the product's
 site, replaceable in place. Cited like a site page (publication URL plus corpus version);
-see `AGENTS.md` § Citing. The owner confirmed the name on 2026-12-24. No document carries it
-until a build with an `oedi` source is tagged.
+see `AGENTS.md` § Citing. The owner confirmed the name on 2026-12-24. The 8 data lake
+documents of this build are the first to carry it.
 
 ### Tooling
 
@@ -94,88 +130,234 @@ until a build with an `oedi` source is tagged.
   hashes and every clone as `fetch_state.json` recorded them. A full `bsc fetch` is still
   not the way to add a source to a built release: it moves the site clone.
 - A line starting with `#` inside a fenced code block is no longer read as a heading by the
-  chunker or by `sections.json`. No committed document of either product has such a line
-  (the data lake's README and known-issues file do), so no existing file changes.
+  chunker or by `sections.json`. The data lake's README and known-issues file have such
+  lines; no document of 2025 release 3 or of ResStock does, so no existing file changes.
 - PDF extraction refuses an unfinished conversion. docling returns a document even when
   single pages fail, and the extractor used to cache it as the whole report. It now raises
   unless docling's status is `success` and its error list is empty, naming the PDF, the
   status and the pages, and caches nothing. Conversions already in `.cache/pdf_md/` are not
   checked again.
+- ComStock now has two registered releases, so `--product comstock` alone no longer
+  selects one: every `bsc` command for ComStock names `--release` as well.
 
-### What ComStock's next build will also change
+### Tables and figures
 
-Seen in the local build of 2025 release 3. Each point applies to any ComStock document the
-next release carries over unchanged.
+57 overlay sidecars, the ones of 2025 release 3 with their pins derived again where the
+extractor's output changed. `bsc validate` re-verifies all of it from the files in a clone.
+
+- **58 tables hand-authored** (60 at `-v3`), **3 extracted tables recorded correct**
+  (`checked:` entries, new for ComStock), **861 figures described** (as at `-v3`) and
+  **1 text repair** (2 at `-v3`).
+- **`measure_pdfs/96598.yaml`** (Upgrade Envelope to Latest Code): Tables 5, 6, 10 and 12
+  are still wrong under ACCURATE mode and are pinned to the grids it emits; the captions of
+  Tables 5, 10 and 12 have no table beneath them, and their grids sit under the next
+  table's caption. Tables 11 and 13 are now right (every value under the right label; the
+  header is flattened) and moved from replaced to `checked:`.
+- **`measure_pdfs/99409.yaml`** (the PV report, pkg_0012): written for the draft and pinned
+  again against the published report on 2026-12-29, each grid compared with the PDF's text
+  layer and a render of its page. Tables 1 and 2 are replaced, as they were for the draft.
+  Table 8 is replaced too: FAST mode had it right for the draft, and ACCURATE mode
+  displaces two cells. Table 5 is right under ACCURATE mode, which
+  carries the zone 1 column FAST mode dropped, and is recorded under `checked:`. The six
+  figures are redrawn bitmaps with the same numbers; their descriptions are unchanged. The
+  text repair written for the draft (a heading the published report does not have) is
+  retired.
+- **The other tables of the measure PDFs are unchecked.** ComStock's overlays cover tables
+  that were missing and the ones above; no other table of the 53 measure PDFs is recorded
+  as compared with its page. ACCURATE mode changes every grid, and Table 8 above shows that
+  it can break a table FAST mode had right without anything reporting it. Whether ComStock
+  checks every table, as ResStock's did (`overlays/README.md`, "Checking every table and
+  figure: the ResStock method"), is open.
+
+### What changed in documents carried over
+
+What a reader comparing a document with its 2025 release 3 `-v3` copy will see, apart from
+changes in the source itself.
 
 - **Measure PDFs are converted again.** The registry has asked since 2026-11-10 for
-  docling's ACCURATE table mode from ComStock's next build on, and the extractor changes
-  listed under ResStock `-v1` ("Extractor changes that also reach ComStock at its next
-  build") apply for the first time. Converting the 53 measure PDFs took several hours on a
-  laptop. Run one converter at a time: with two at once memory ran out and three reports
-  (89239, 89341, "Dim Lighting During Peak Hours") lost pages without an error, the case
-  the refusal above now catches.
+  docling's ACCURATE table mode, and the extractor changes listed under ResStock `-v1`
+  ("Extractor changes that also reach ComStock at its next build") apply for the first
+  time. Converting the 53 measure PDFs took several hours on a laptop (2026-12-23); this
+  build reused those conversions and converted only 99409. Run one converter at a time:
+  with two at once memory ran out and three reports (89239, 89341, "Dim Lighting During
+  Peak Hours") lost pages without an error, the case the refusal above now catches.
   - Tables are laid out by ACCURATE mode, so most grids differ from `-v3` in how cells are
-    merged and padded. The measure documents came out 4.9% larger in bytes overall; 96598
-    went from 260 KB to 489 KB, nearly all of it wider table cells, and was the largest
-    document. They were cut into 7,063 chunks (6,823 at `-v3`).
-  - A hyphen printed at a line end is kept: `DE-AC36`, and report numbers such as
-    `NREL/TP-5500-95004`, seven of which read `NREL/TP5500...` at `-v3`.
-- **Hand-authored `replaces:` tables have to be pinned again.** Such an entry pins the
-  FAST-mode grid it removes, and ACCURATE mode emits a different grid, so the build reports
-  the entry and replaces nothing. Nine of the 60 hand-authored tables did not apply:
-  - `measure_pdfs/96598.yaml`: Tables 5, 6, 10, 11, 12 and 13. The fault the overlay
-    corrects is still there under ACCURATE mode: the captions of Tables 5, 10 and 12 have no
-    table beneath them, and their grids sit under the next table's caption.
-  - `assets/files/ComStock Measure Doc_PV with Roof Insulation.yaml`: Tables 1, 2 and 5.
-
-  Each entry has to be compared with what the extractor now emits and either pinned to the
-  new fingerprint or, where the new grid is right, turned into a `checked:` entry
-  (`overlays/README.md`). The 861 figure descriptions and the other 51 tables applied
-  unchanged.
-
-  **Done ahead of the release, on 2026-12-24**, in
-  `overlays/comstock_comstock_amy2018_2026_release_1/`: the 57 sidecars of 2025 release 3
-  with the new release id, and the two sidecars above derived again from the ACCURATE-mode
-  grids, each grid compared with the PDF's text layer and a render of its page. The folder
-  is not used by any build until that release has a registry (its `README.md` says what is
-  left to do).
-  - Still wrong, pinned to the new grid with a `why` that describes it: Tables 5, 6, 10
-    and 12 of 96598, and Tables 1 and 2 of the PV report.
-  - Now right, recorded under `checked:` and no longer replaced: Tables 11 and 13 of 96598
-    (every value under the right label; the header is flattened) and Table 5 of the PV
-    report (ACCURATE mode carries the zone 1 column that FAST mode dropped).
-  - **Newly wrong: Table 8 of the PV report.** FAST mode had it right; ACCURATE mode
-    displaces two cells, as it does in the identical Table 2 grid. It had no entry, so no
-    warning named it. It has one now.
-
-  A trial build of 2025 release 3 with these sidecars standing in for its own applied all
-  of them without a warning and passed `bsc validate`: 58 hand-authored tables, 3 checked
-  tables, 861 figure descriptions, 2 text repairs.
-- **The other tables of the measure PDFs are unchecked.** ComStock's overlays cover tables
-  that were missing and the ones above; no other table of the 53 measure PDFs has been
-  compared with its page, in either table mode. ACCURATE mode changes every grid, and
-  Table 8 above shows that it can break a table FAST mode had right without anything
-  reporting it. Whether the next release checks every table, as ResStock's did
-  (`overlays/README.md`, "Checking every table and figure: the ResStock method"), is open.
-- **The PV report has a new address.** The measures page now links pkg_0012 as OSTI report
-  99409 where it linked a draft PDF in `assets/files/`. The next build will read
-  `measure_pdfs/99409.pdf`, and the sidecar written for the draft
-  (`assets/files/ComStock Measure Doc_PV with Roof Insulation.yaml`) will match no document:
-  a sidecar without a document is skipped silently. It has to be moved to
-  `measure_pdfs/99409.yaml` and pinned again against the published PDF.
+    merged and padded. The 59 measure documents are 2.9% larger in bytes overall and are
+    cut into 6,969 chunks (6,823 at `-v3`); 96598 went from 260 KB to 357 KB and is the
+    largest of them.
+  - A hyphen printed at a line end is kept: `DE-AC36`, which read `DEAC36` in 13 documents
+    at `-v3`, and report numbers such as `NREL/TP-5500-95004`, which read `NREL/TP5500...`
+    in five.
 - **Site pages with `<details>` blocks become headings**, with the content beneath as
   markdown, the way ResStock's pages are. Four pages besides the FAQ: `docs/publications.md`
-  (3 sections where there was one), `docs/resources/resources.md`,
+  (3 section files where `-v3` has one), `docs/resources/resources.md`,
   `docs/resources/how_to_guides/aws_athena_queries.md` (each of the four example prompts is
   an H2 with its own section file) and
   `docs/resources/explanations/utility_bills_emissions_known_issue.md` (the affected-field
   lists are markdown lists).
-- **Reference chapters.** In `3_sampling.tex`, `5_outputs.tex` and `6_AppendixA.tex`, seven
-  tables read from `tables/*.tex` carry their caption and the file they came from, as the
-  other tables already did. In `4_9_hvac.tex` a 45-row table of HVAC system type by building
-  type is gone: the LaTeX source comments out its `\input{tables/hvac_system_types.tex}`
-  ("Decided not to show this table"), so it is not part of the document; `-v3` included it
-  in error.
+- **Reference chapters.** In `3_sampling.tex` and `5_outputs.tex`, three tables read from
+  `tables/*.tex` name the file they came from (`data-source`), where one did at `-v3`; those
+  of `6_AppendixA.tex` already did. In `4_9_hvac.tex` the table of HVAC system type by
+  building type is not part of the document: the LaTeX source comments out its
+  `\input{tables/hvac_system_types.tex}` ("Decided not to show this table"), and `-v3`
+  included it in error.
+
+### Known gaps and limits
+
+- **Eight measures have no documentation**: dr_0009, dr_0010, dr_0011, hvac_0021,
+  hvac_0032, hvac_0033, hvac_0034 and ref_0001. The map lists them.
+- **Slide decks are not corpus documents.** The four release-webinar decks the measures
+  page links at OSTI are excluded by the registry, as before (owner decision, 2026-10-07).
+  The 2026 Release 1 slides are a PDF the site serves, linked outside the measures table,
+  and are not read.
+- **Four files in the release's data lake folder are not read**: `README.pdf`,
+  `citation.txt`, `manifest.json` and `measure_name_crosswalk.csv` (the same bytes as the
+  site's `measure_name_crosswalk_2026_1.csv`, which the build does read). The source type
+  takes `.md`, `.tsv` and `.json`, and `manifest.json` has not been tried.
+- **Report 99409 as printed.** Its cover and suggested citation say "With New Roof" where
+  the body and Table 1 say "With Roof Insulation"; the corpus keeps both. Two lines of
+  Table 1's last cell also stand as loose text below the restored table.
+- **The unchecked tables**, under "Tables and figures" above.
+
+### Documents
+
+- `technical_reference/documentation/reference_doc/0_1_exec_summary.tex` — Executive Summary
+- `technical_reference/documentation/reference_doc/0_2_acknowledgements.tex` — Acknowledgements
+- `technical_reference/documentation/reference_doc/0_3_acronyms.tex` — List of Acronyms
+- `technical_reference/documentation/reference_doc/1_introduction.tex` — Introduction
+- `technical_reference/documentation/reference_doc/2_workflow.tex` — ComStock Workflow
+- `technical_reference/documentation/reference_doc/3_sampling.tex` — Building Characteristic Sampling
+- `technical_reference/documentation/reference_doc/4_1_introduction.tex` — ComStock Building Models
+- `technical_reference/documentation/reference_doc/4_2_meta.tex` — Location, Type, Age, Space Programming, Energy Code, and Change Over Time
+- `technical_reference/documentation/reference_doc/4_3_occupancy.tex` — Hours of Operation and Occupancy
+- `technical_reference/documentation/reference_doc/4_4_geometry.tex` — Geometry
+- `technical_reference/documentation/reference_doc/4_5_envelope.tex` — Envelope
+- `technical_reference/documentation/reference_doc/4_6_lighting.tex` — Lighting
+- `technical_reference/documentation/reference_doc/4_7_plug_and_process.tex` — Plug and Process Loads
+- `technical_reference/documentation/reference_doc/4_8_service_water_heating.tex` — Service Water Heating
+- `technical_reference/documentation/reference_doc/4_9_hvac.tex` — Heating, Ventilating, Air Conditioning, and Refrigeration
+- `technical_reference/documentation/reference_doc/4_10_simulation_settings.tex` — Simulation Settings
+- `technical_reference/documentation/reference_doc/5_outputs.tex` — ComStock Outputs
+- `technical_reference/documentation/reference_doc/6_AppendixA.tex` — 6_AppendixA
+- `technical_reference/documentation/reference_doc/7_AppendixB.tex` — 7_AppendixB
+- `github_site/docs/citation.md` — Citation and Data Attribution
+- `github_site/docs/contact.md` — Contact
+- `github_site/docs/data.md` — Data
+- `github_site/docs/faq.md` — FAQ
+- `github_site/docs/for_developers/bric_installation.md` — BuildStock Rate Impact Calculator Installation
+- `github_site/docs/for_developers/for_developers.md` — For Developers
+- `github_site/docs/for_state_local/for_state_local.md` — For State and Local Government Users
+- `github_site/docs/for_state_local/segmentation.md` — Building Segmentation Analysis
+- `github_site/docs/projects/euss/euss.md` — End-Use Savings Shapes (EUSS)
+- `github_site/docs/projects/euss/euss_rnd1.md` — EUSS Round 1
+- `github_site/docs/projects/euss/euss_rnd2.md` — EUSS Round 2
+- `github_site/docs/publications.md` — Publications
+- `github_site/docs/resources/explanations/2024_release_1_thru_2026_release_1_retail_choice_electricity_bills_known_issue.md` — Underestimated Electricity Bills in Retail Choice States in ComStock
+- `github_site/docs/resources/explanations/2025_release_2_hi_known_issue.md` — Hawaii AMY2012 Weather Files in ComStock 2025 Release 2
+- `github_site/docs/resources/explanations/2025_release_2_packages_known_issue.md` — Geothermal Heat Pump and Demand Flexibility Package Naming in ComStock 2025 Release 2
+- `github_site/docs/resources/explanations/2025_release_3_ca_swh_known_issue.md` — California Service Water Heating in ComStock 2025 Release 3
+- `github_site/docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md` — Supply Fan Motor Efficiency in Older HVAC Systems in ComStock 2025 Release 3
+- `github_site/docs/resources/explanations/2025_release_3_packages_known_issue.md` — Heat Pump and Envelope Package Naming in ComStock 2025 Release 3
+- `github_site/docs/resources/explanations/2025_releases_1_2_3_building_weights_known_issue.md` — Overstated Building Weights in ComStock 2025 Releases 1, 2, and 3
+- `github_site/docs/resources/explanations/aggregate_file_discrepancy_known_issue.md` — Metadata and Annual Results Aggregate File Discrepancy in 2024 Release 2
+- `github_site/docs/resources/explanations/building_type_crosswalks.md` — Building Type Crosswalks
+- `github_site/docs/resources/explanations/building_types_not_included.md` — Building Types Not Included in ComStock
+- `github_site/docs/resources/explanations/california_known_issues.md` — California Model Known Issues
+- `github_site/docs/resources/explanations/cluster_definition_mismatch_known_issue.md` — Cluster ID and Name Mismatch in 100 Counties in ComStock 2026 Release 1
+- `github_site/docs/resources/explanations/combining_measure_results.md` — Combining Measure Results
+- `github_site/docs/resources/explanations/comparison_dashboard.md` — ComStock Comparison Dashboard
+- `github_site/docs/resources/explanations/component_loads.md` — Component Loads Data and Analysis
+- `github_site/docs/resources/explanations/comstock_building_counts.md` — ComStock Building Counts
+- `github_site/docs/resources/explanations/comstock_calibration.md` — ComStock Calibration, Validation, and Uncertainty
+- `github_site/docs/resources/explanations/costing_analysis.md` — Cost Analysis
+- `github_site/docs/resources/explanations/gas_consumption_underrepresented.md` — Gas Consumption Underrepresented
+- `github_site/docs/resources/explanations/hospital_modeling.md` — ComStock Hospital Modeling
+- `github_site/docs/resources/explanations/humidification_electricity_known_issue.md` — Humidification Electricity Missing from End Use Columns in ComStock 2026 Release 1
+- `github_site/docs/resources/explanations/new_sampling_method.md` — New ComStock Sampling Method
+- `github_site/docs/resources/explanations/package_applicability_columns_known_issue.md` — Package Applicability Columns for Upgrade Packages pkg_0008, pkg_0010, pkg_0011 in ComStock
+- `github_site/docs/resources/explanations/reference_geographic_codes.md` — Geographic Fields and Codes
+- `github_site/docs/resources/explanations/sample_size_considerations.md` — Sample Size Considerations
+- `github_site/docs/resources/explanations/sampling_and_weighting.md` — Sampling and Weighting in ComStock
+- `github_site/docs/resources/explanations/school_setpoint_schedules_known_issue.md` — School HVAC Setpoint Schedules Do Not Follow the School Calendar in ComStock 2026 Release 1
+- `github_site/docs/resources/explanations/utility_bills_emissions_known_issue.md` — Utility Bills and Emissions in ComStock 2024 Release 2
+- `github_site/docs/resources/how_to_guides/aws_athena_queries.md` — AWS Athena Queries
+- `github_site/docs/resources/how_to_guides/basic_stock_characterization_workbook.md` — Basic Stock Characterization Workbook
+- `github_site/docs/resources/how_to_guides/bric_rate_impact_calculator.md` — BuildStock Rate Impact Calculator
+- `github_site/docs/resources/how_to_guides/characteristics_dashboard.md` — Building Characterization Dashboard
+- `github_site/docs/resources/how_to_guides/example_scripts.md` — Access the ComStock Datasets Programmatically
+- `github_site/docs/resources/how_to_guides/impact_workbook.md` — Building Stock Characterization and Upgrades Impact Workbook
+- `github_site/docs/resources/how_to_guides/puma_level_analysis.md` — City-level Analysis
+- `github_site/docs/resources/references/comstock.md` — ComStock
+- `github_site/docs/resources/resources.md` — Resources
+- `github_site/docs/resources/tutorials/join_geospatial_data.md` — Joining External Geospatial Data
+- `github_site/docs/resources/tutorials/local_segmentation_study.md` — Using Local Data in a ComStock Analysis
+- `upgrade_measures/docs/upgrade_measures/env_ext_secondary_window.md` — Secondary Window System
+- `upgrade_measures/docs/upgrade_measures/env_ext_wall_insulation.md` — Exterior Wall Insulation
+- `upgrade_measures/docs/upgrade_measures/env_ext_window_replacement.md` — Window Replacement
+- `upgrade_measures/docs/upgrade_measures/env_roof_insulation.md` — Roof Insulation
+- `upgrade_measures/docs/upgrade_measures/env_window_film.md` — Window Film
+- `upgrade_measures/docs/upgrade_measures/hvac_doas_mshp.md` — DOAS with Mini Split Heat Pumps
+- `upgrade_measures/measure_pdfs/95002.pdf` — Reduced Thermostat Setbacks for Heat Pumps
+- `upgrade_measures/measure_pdfs/95003.pdf` — Chiller Replacement
+- `upgrade_measures/measure_pdfs/95004.pdf` — Photovoltaics With 40% Rooftop Coverage
+- `upgrade_measures/measure_pdfs/95005.pdf` — Geothermal Heat Pumps + High-Efficiency Envelope Package
+- `upgrade_measures/measure_pdfs/95006.pdf` — Standard Performance Heat Pump Rooftop Unit with New Windows
+- `upgrade_measures/measure_pdfs/95009.pdf` — Geothermal Heat Pumps + High-Efficiency Envelope + LED Lighting Package
+- `upgrade_measures/measure_pdfs/95014.pdf` — Condensing Gas Boilers
+- `upgrade_measures/measure_pdfs/95015.pdf` — Electric Resistance Boilers
+- `upgrade_measures/measure_pdfs/95119.pdf` — Laboratory-Informed Modeling of Standard Performance Heat Pump Rooftop Units
+- `upgrade_measures/measure_pdfs/92504.pdf` — Thermostat and Lighting Control for Load Shedding
+- `upgrade_measures/measure_pdfs/95013.pdf` — Thermostat and Lighting Control for Load Shedding + Photovoltaics With 40% Rooftop Coverage
+- `upgrade_measures/measure_pdfs/96597.pdf` — Lighting Controls
+- `upgrade_measures/measure_pdfs/96598.pdf` — Upgrade Envelope to Latest Code
+- `upgrade_measures/measure_pdfs/98223.pdf` — Variable Speed Pumps
+- `upgrade_measures/measure_pdfs/98224.pdf` — High-Efficiency Rooftop Unit
+- `upgrade_measures/measure_pdfs/98345.pdf` — Fan Static Pressure Reset for Multizone VAV Systems
+- `upgrade_measures/measure_pdfs/98346.pdf` — Thermostat Setbacks During Unoccupied Periods
+- `upgrade_measures/measure_pdfs/99409.pdf` — Photovoltaics With 40% Rooftop Coverage With Roof Insulation
+- `upgrade_measures/measure_pdfs/86100.pdf` — LED Lighting
+- `upgrade_measures/measure_pdfs/86103.pdf` — VRF Heat Recovery with DOAS
+- `upgrade_measures/measure_pdfs/86105.pdf` — Economizers
+- `upgrade_measures/measure_pdfs/86199.pdf` — Air-Source Heat Pump Boiler
+- `upgrade_measures/measure_pdfs/86585.pdf` — Heat Pump RTU
+- `upgrade_measures/measure_pdfs/86599.pdf` — Wall and Roof Insulation and New Windows
+- `upgrade_measures/measure_pdfs/86601.pdf` — LED Lighting, HP-RTU and ASHP-Boiler
+- `upgrade_measures/measure_pdfs/86602.pdf` — Wall and Roof Insulation, New Windows, LED Lighting, HP-RTU and ASHP-Boiler
+- `upgrade_measures/measure_pdfs/86897.pdf` — Demand Control Ventilation
+- `upgrade_measures/measure_pdfs/87536.pdf` — Air-Source Heat Pump Boiler and Natural Gas Boiler Backup
+- `upgrade_measures/measure_pdfs/87542.pdf` — Exhaust Air Heat/Energy Recovery
+- `upgrade_measures/measure_pdfs/87570.pdf` — Heat Pump RTU with Original Fuel Backup
+- `upgrade_measures/measure_pdfs/89040.pdf` — Variable Refrigerant Flow With 25% Upsizing Allowance for Heating
+- `upgrade_measures/measure_pdfs/89117.pdf` — Advanced Rooftop Unit Control
+- `upgrade_measures/measure_pdfs/89120.pdf` — Improved Fan Scheduling and Control of Outdoor Air During Unoccupied Periods
+- `upgrade_measures/measure_pdfs/89128.pdf` — HP-RTU + ASHP Boiler + Demand Control Ventilation + Heat/Energy Recovery + Economizers
+- `upgrade_measures/measure_pdfs/89130.pdf` — Electric Cooking Equipment
+- `upgrade_measures/measure_pdfs/89131.pdf` — Packaged Water-to-Air Geothermal Heat Pump
+- `upgrade_measures/measure_pdfs/89132.pdf` — Ground-Coupled Console Water-to-Air Heat Pump
+- `upgrade_measures/measure_pdfs/89133.pdf` — Comprehensive Geothermal Heat Pump Package, Hydronic GHP, Packaged GHP, or Console GHP
+- `upgrade_measures/measure_pdfs/89239.pdf` — Central Ground-Source Water-to-Water Heat Pump
+- `upgrade_measures/measure_pdfs/89340.pdf` — Thermostat Control for Load Shedding
+- `upgrade_measures/measure_pdfs/89341.pdf` — Thermostat Control for Load Shifting
+- `upgrade_measures/measure_pdfs/89343.pdf` — End-Use Savings Shapes Measure Documentation:
+- `upgrade_measures/measure_pdfs/89481.pdf` — Heat Pump RTU with Exhaust Air Energy Recovery
+- `upgrade_measures/measure_pdfs/89042.pdf` — Heat Pump Rooftop Units With Standard Performance
+- `upgrade_measures/measure_pdfs/89126.pdf` — LED Lighting, Standard Performance HP-RTU and ASHP-Boiler
+- `upgrade_measures/measure_pdfs/92546.pdf` — Ideal Thermal Air Loads
+- `upgrade_measures/measure_pdfs/92618.pdf` — Standard Performance Heat Pump Rooftop Unit with New Roof
+- `upgrade_measures/measure_pdfs/92502.pdf` — Lighting Control for Load Shedding
+- `upgrade_measures/assets/files/ComStock Measure Doc_Dim Lighting During Peak Hours.pdf` — Dim Lighting During Peak Hours
+- `upgrade_measures/assets/files/ComStock Measure Doc_HP RTU Higher Compressor Lockout.pdf` — Heat Pump Rooftop Units With Higher Compressor Lockout Temperature for Heating
+- `upgrade_measures/assets/files/ComStock Measure Doc_Lighting Control for Emission Reduction.pdf` — Lighting Control for Emission Reduction
+- `upgrade_measures/assets/files/ComStock Measure Doc_Low Priority Device Switching During Peak Hours.pdf` — Low Priority Device Switching During Peak Hours
+- `upgrade_measures/assets/files/ComStock Measure Doc_PV with Battery Storage.pdf` — Photovoltaics With 40% Rooftop Coverage and Battery Storage
+- `oedi_data_lake/README.md` — End Use Load Profiles for the U.S. Building Stock
+- `oedi_data_lake/AGENT_GUIDE.md` — Agent Guide: End Use Load Profiles for the U.S. Building Stock
+- `oedi_data_lake/KNOWN_ISSUES.md` — Known Issues
+- `oedi_release/README.md` — README: ComStock 2026 Release 1
+- `oedi_release/data_dictionary.tsv` — Data dictionary (data_dictionary.tsv) of 2026/comstock_amy2018_release_1
+- `oedi_release/enumeration_dictionary.tsv` — Enumeration dictionary (enumeration_dictionary.tsv) of 2026/comstock_amy2018_release_1
+- `oedi_release/upgrades_lookup.json` — Upgrades lookup (upgrades_lookup.json) of 2026/comstock_amy2018_release_1
+- `oedi_release/folder_structure.json` — Folder structure and example file paths of 2026/comstock_amy2018_release_1 on the OEDI data lake
 
 ## resstock_amy2018_2025_release_1-v1 — 2026-11-12
 
