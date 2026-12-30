@@ -13,7 +13,8 @@ ComStock's earlier release, 2025 release 3, is still here and is frozen at its l
 `comstock/comstock_amy2018_2025_release_3/` (118 documents, 65 measures), tag
 `comstock_amy2018_2025_release_3-v3`. Read it only for a question about that release. The
 two ComStock releases do not share upgrade ids: a measure's `upgrade_id` is numbered again in
-each release.
+each release. Four upgrade ids in the 2025 release 3 folder are wrong: before using one from
+it, read "Known issue: four upgrade ids in ComStock 2025 release 3" below.
 
 ## Start here
 
@@ -126,6 +127,41 @@ document, add a line range: the innermost heading's from `sections.json` (see "R
 without a clone"), a whole H2's from its section file's line 1, or a retrieved chunk's own
 `line_start`–`line_end` (every chunk in `chunks.jsonl` carries them, with its heading path
 in `section` and its `corpus_version`).
+
+## Known issue: four upgrade ids in ComStock 2025 release 3
+
+Found 2026-12-29. In `comstock/comstock_amy2018_2025_release_3/`, four measures are listed
+with another measure's upgrade id. The wrong ids are in three files of that folder,
+`CORPUS_MAP.md` (the measure table), `index.json` (`measures`) and `crosswalk.json`, at all
+three tags of that release. The measure documents themselves are not affected. Use these ids:
+
+| Measure | Document | Id in those files | Correct id |
+|---|---|---|---|
+| env_0006, Code Envelope | `upgrade_measures/measure_pdfs/96598.md` | 49 | 53 |
+| hvac_0009, Air Side Economizers for AHUs | `upgrade_measures/measure_pdfs/86105.md` | 21 | 19 |
+| pkg_0003, wall and roof insulation, new windows, LED lighting, HP-RTU and ASHP boiler | `upgrade_measures/measure_pdfs/86602.md` | 52 | 56 |
+| pkg_0004, LED lighting, standard performance HP-RTU and ASHP boiler | `upgrade_measures/measure_pdfs/89126.md` | 53 | 57 |
+
+- **Looking a measure up by id in that folder.** Ids 21, 49 and 52 each list two measures
+  there. The right one is Energy Recovery for AHUs (hvac_0008) for 21, Roof Insulation
+  (env_0002) for 49 and New Windows (env_0005) for 52. Id 53 lists pkg_0004; it is Code
+  Envelope (env_0006). Ids 19, 56 and 57 list no measure.
+- **The two package names.** For pkg_0003 and pkg_0004, do not rely on the `upgrade_name` in
+  those files either. The published data has the names of these two packages reversed, which
+  the release's known-issue page explains; it is in the folder at
+  `github_site/docs/resources/explanations/2025_release_3_packages_known_issue.md` and gives
+  the name to use for each.
+- **Where the correct ids are published.** `measure_name_crosswalk.csv` beside the 2025
+  release 3 data on the OEDI data lake gives all four; `upgrades_lookup.json` beside it names
+  ids 19 and 53; the known-issue page gives the two packages. To cite one of these four ids,
+  cite the data lake's file, not the corpus:
+  `https://oedi-data-lake.s3.amazonaws.com/nrel-pds-building-stock/end-use-load-profiles-for-us-building-stock/2025/comstock_amy2018_release_3/measure_name_crosswalk.csv`
+- **Why the folder still says otherwise.** It was built from the ComStock site's
+  `measure_name_crosswalk_2025_3.csv`, which carried the wrong ids until it was corrected on
+  2026-12-29. The folder is frozen at `comstock_amy2018_2025_release_3-v3` and a tag never
+  moves, so its three files keep the old ids.
+- **Not affected.** ComStock 2026 release 1: all 69 of its upgrade ids agree with the
+  `upgrades_lookup.json` published beside its data.
 
 ## Do not run `bsc fetch`
 
