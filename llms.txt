@@ -18,7 +18,10 @@ build. To pin a citation, replace `main` with a release tag of the form
 ComStock's earlier release, 2025 release 3 (`comstock_amy2018_2025_release_3`, 118
 documents, 65 measures), stays in its own folder, frozen at
 `comstock_amy2018_2025_release_3-v3`. Read it only for a question about that release;
-upgrade ids are numbered again in each release.
+upgrade ids are numbered again in each release. Known issue in that folder: its map, index
+and crosswalk list four measures with another measure's upgrade id. The correct ids are 53
+for env_0006 (Code Envelope), 19 for hvac_0009 (Air Side Economizers for AHUs), 56 for
+pkg_0003 and 57 for pkg_0004; AGENTS.md has the details under "Known issue".
 
 Read a release folder at its own tag: a tag is the record of that one folder, and a tag
 older than a folder does not contain it (the 2025 ComStock tags have no ResStock folder).

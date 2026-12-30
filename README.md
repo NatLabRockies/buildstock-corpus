@@ -28,7 +28,10 @@ Two products are in the corpus, each in its own folder with its own tag:
 
 ComStock's earlier release, 2025 release 3, stays in
 `processed/comstock/comstock_amy2018_2025_release_3/` (118 documents, 65 measures), frozen
-at its last tag, `comstock_amy2018_2025_release_3-v3`.
+at its last tag, `comstock_amy2018_2025_release_3-v3`. Four upgrade ids in that folder are
+known to be wrong;
+[AGENTS.md](AGENTS.md#known-issue-four-upgrade-ids-in-comstock-2025-release-3) lists the
+correct ones.
 
 ## The pipeline
 

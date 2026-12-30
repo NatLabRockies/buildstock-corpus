@@ -494,6 +494,13 @@ is next built.
 
 ## comstock_amy2018_2025_release_3-v3 — 2026-10-16
 
+> **Known issue, found 2026-12-29, after this tag.** This release's `CORPUS_MAP.md`,
+> `index.json` and `crosswalk.json` list four measures with another measure's upgrade id, at
+> this tag and at `-v1` and `-v2`: env_0006 has 49 and is 53, hvac_0009 has 21 and is 19,
+> pkg_0003 has 52 and is 56, pkg_0004 has 53 and is 57. The measure documents are not
+> affected. The tag is not rebuilt; `AGENTS.md` on `main` has the details under "Known issue:
+> four upgrade ids in ComStock 2025 release 3".
+
 Changes since `comstock_amy2018_2025_release_3-v2` (corpus_version `comstock_amy2018_2025_release_3-v2`): 118 documents (+1), 65 measures (61 documented, 4 tracked gaps), 8,022 chunks (+74). 11 documents changed, 107 unchanged in content.
 
 Branch `release-v3` (the release PR), after PRs #39 and #40 merged past the v2 tag. Documents
